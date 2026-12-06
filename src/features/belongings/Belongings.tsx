@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Plus, Pencil, Trash2, Search, Mic, Square, Play } from 'lucide-react';
-import { useItems, upsert, remove, useActiveProfile } from '../../store/store';
+import { useItems, upsert, remove, useActiveProfile, store } from '../../store/store';
 import type { SavedMemory } from '../../store/types';
-import { useT } from '../../i18n';
+import { useT, translate } from '../../i18n';
 import { Button, Card, Field, Input, Modal, Notice, PageHeader, EmptyState, inputCls } from '../../components/ui';
 import { MicButton, SpeakButton } from '../../components/Voice';
 import { searchMemories } from '../../lib/easeContext';
@@ -27,6 +27,7 @@ export function VoiceClip({ id }: { id: string }) {
 export function useRecorder() {
   const [rec, setRec] = useState<null | { stop: () => Promise<Blob> }>(null);
   const start = async () => {
+    if (!store.get().settings.micEnabled) { toast.info(translate(store.get().settings.language, 'perm_micOff')); return; }
     try { setRec(await recordAudio()); } catch { toast.error('Microphone not available or permission denied.'); }
   };
   const stop = async () => {

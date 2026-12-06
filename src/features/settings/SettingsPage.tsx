@@ -11,6 +11,7 @@ import { speechInputSupported, ttsSupported } from '../../lib/voice';
 import { notificationsSupported } from '../../lib/notify';
 import { toast } from '../../components/Toast';
 import { cx } from '../../lib/util';
+import { BrightnessCard, PermissionsCard } from './DeviceSettings';
 import type { Lang } from '../../store/types';
 
 export default function SettingsPage() {
@@ -43,6 +44,9 @@ export default function SettingsPage() {
         <Toggle label={t('settings_voiceGuidance')} description={ttsSupported() ? undefined : 'Text-to-speech is not available on this device or browser.'} checked={s.voiceGuidance} onChange={(v) => updateSettings({ voiceGuidance: v })} />
         <Toggle label={t('settings_voiceNav')} description={speechInputSupported() ? t('voice_navHint') : t('voice_unsupported')} checked={s.voiceNavigation} onChange={(v) => updateSettings({ voiceNavigation: v })} />
       </Card>
+
+      <BrightnessCard />
+      <PermissionsCard />
 
       <Card>
         <h2 className="font-display text-xl font-extrabold mb-3 flex items-center gap-2"><Languages /> {t('settings_language')}</h2>

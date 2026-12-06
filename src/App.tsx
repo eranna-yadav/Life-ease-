@@ -6,6 +6,7 @@ import { ToastHost, toast } from './components/Toast';
 import { SOSHost } from './components/SOS';
 import { ReminderEngine } from './components/ReminderEngine';
 import { NativeBackHandler } from './components/BackButton';
+import { BrightnessController } from './components/Brightness';
 import Landing from './features/Landing';
 import Dashboard from './features/Dashboard';
 import KidsDashboard from './features/kids/KidsDashboard';
@@ -26,6 +27,7 @@ import Notes from './features/notes/Notes';
 import EaseChat from './features/ai/EaseChat';
 import SafetyCentre from './features/safety/SafetyCentre';
 import SettingsPage from './features/settings/SettingsPage';
+import ProfilePage from './features/profile/ProfilePage';
 import HowItWorks from './features/system/HowItWorks';
 import Games from './features/kids/Games';
 
@@ -90,10 +92,12 @@ export default function App() {
         <Route path="/ease" element={page(<EaseChat />)} />
         <Route path="/safety" element={page(<SafetyCentre />)} />
         <Route path="/settings" element={page(<SettingsPage />)} />
+        <Route path="/profile" element={page(<ProfilePage />)} />
         <Route path="/how-it-works" element={<HowItWorks />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <NativeBackHandler />
+      <BrightnessController />
       <SOSHost />
       <ReminderEngine />
       <ToastHost />

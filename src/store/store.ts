@@ -18,6 +18,10 @@ export const defaultSettings: Settings = {
   emergencyNumber: '112',
   medicalInfo: '',
   homeAddress: '',
+  brightnessFollowPhone: true,
+  brightness: 0.8,
+  micEnabled: true,
+  cameraEnabled: true,
 };
 
 export const emptyCollections = (): Collections => ({

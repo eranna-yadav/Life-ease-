@@ -15,11 +15,13 @@
     "android:apk": "npm run android:sync && cd android && ./gradlew assembleDebug"
   },
   "dependencies": {
+    "@capacitor-community/screen-brightness": "^8.0.0",
     "@capacitor-community/speech-recognition": "^8.0.0",
     "@capacitor-community/text-to-speech": "^8.0.2",
     "@capacitor/android": "^9.1.0",
     "@capacitor/app": "^9.0.2",
     "@capacitor/core": "^9.1.0",
+    "capacitor-native-settings": "^8.2.0",
     "firebase": "^13.4.0",
     "lucide-react": "^1.88.0",
     "react": "^19.3.1",

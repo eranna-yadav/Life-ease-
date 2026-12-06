@@ -135,3 +135,21 @@ describe('demo family', () => {
     expect(live).toHaveLength(0);
   });
 });
+
+describe('profile special title', () => {
+  it('builds a kind title from interests, mode and age, in each language', async () => {
+    const { profileTitle, titleSuggestions } = await import('../data/interests');
+    const kid = { mode: 'kids' as const, ageBand: '6–8', interests: ['space', 'drawing'] };
+    expect(profileTitle(kid, 'en')?.text).toBe('Space Buddy');
+    expect(profileTitle({ ...kid, titleIndex: 1 }, 'en')?.text).toBe('Art Buddy');
+    expect(profileTitle({ mode: 'elderly', interests: ['gardening'] }, 'en')?.text).toBe('Garden Guru');
+    expect(profileTitle({ mode: 'elderly', interests: ['gardening'] }, 'kn')?.text).toBe('ತೋಟದ ಗುರು');
+    expect(profileTitle({ mode: 'caregiver' }, 'hi')?.text).toBe('स्नेही कप्तान');
+    expect(profileTitle({ ...kid, titleMode: 'off' }, 'en')).toBeNull();
+    expect(profileTitle({ ...kid, titleMode: 'custom', customTitle: 'Rocket Ranger' }, 'en')?.text).toBe('Rocket Ranger');
+    // "Try another" cycles through every interest × role combination and wraps around.
+    const n = titleSuggestions(kid).length;
+    expect(n).toBe(6);
+    expect(profileTitle({ ...kid, titleIndex: n }, 'en')?.text).toBe('Space Buddy');
+  });
+});

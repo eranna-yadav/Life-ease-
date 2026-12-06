@@ -92,6 +92,13 @@ Local emulators: `firebase emulators:start` and set `VITE_USE_FIREBASE_EMULATORS
 
 Medicine reminders can hold up to 2 photos (strip/box and tablet), taken with the camera or chosen from the gallery. Photos are shrunk on the device (~5–50 KB each), saved with the reminder (so they work offline and sync to caregivers who have the *reminders* permission), and shown in the reminder list, the elderly "Medicines today" card and the reminder pop-up. They are for recognition only: LIFE-EASE never tries to identify a medicine from a photo, and photos are not sent to the AI.
 
+## Profile, special title & app settings
+
+- **Profile** (👤 button next to SOS, and on the home page): age range, interests, hobbies and "About me" (typed or spoken). These details stay on the device: they are not synced to family and not sent to the AI.
+- **Special title**: built on the device from mode, age range and top interests (e.g. *Space Buddy*, *Garden Guru*, *Kitchen Captain*) in English, Kannada and Hindi. Only positive words are used; *Try another*, *Write my own* and *Hide my title* are available.
+- **Settings → Brightness**: in the Android app it sets the real screen brightness while LIFE-EASE is open (`@capacitor-community/screen-brightness`), and *Use phone brightness* restores the phone's setting. Browsers cannot change screen brightness, so on the web the app only dims its own page.
+- **Settings → Permissions**: app-level switches for microphone, camera photos, reminders/notifications and cloud AI (the app stops using a feature when it is off), the phone's permission status, an *Allow* button, and *Open phone settings* in the APK (`capacitor-native-settings`) to remove a permission completely.
+
 ## Safety & privacy design
 
 - No secret monitoring: every share is an explicit, revocable `family_links` grant; Firestore rules only let members read documents whose `sharedWith` was derived from those grants.

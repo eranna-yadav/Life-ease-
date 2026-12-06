@@ -3,6 +3,7 @@
  * @capacitor-community/speech-recognition and @capacitor-community/text-to-speech;
  * in browsers they use the Web Speech API. */
 import { Capacitor } from '@capacitor/core';
+import { store } from '../store/store';
 import { SpeechRecognition as NativeSR } from '@capacitor-community/speech-recognition';
 import { TextToSpeech as NativeTTS } from '@capacitor-community/text-to-speech';
 
@@ -62,7 +63,11 @@ function listenNative(lang: string, onText: (t: string, final: boolean) => void,
   };
 }
 
+/** The user can switch the microphone off for the whole app in Settings → Permissions. */
+const micAllowed = () => store.get().settings.micEnabled !== false;
+
 export function listen(lang: string, onText: (t: string, final: boolean) => void, onEnd: (err?: string) => void) {
+  if (!micAllowed()) { onEnd('mic-off'); return () => {}; }
   if (isNative()) return listenNative(lang, onText, onEnd);
   const Ctor = getSR();
   if (!Ctor) {

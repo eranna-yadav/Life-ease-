@@ -21,6 +21,15 @@ export interface Profile {
   language: Lang;
   /** Guardian profile id for children (consent is given by the guardian). */
   guardianId?: string;
+  /** "About me" details – optional, kept on this device (not synced). */
+  ageBand?: string;
+  interests?: string[];
+  hobbies?: string;
+  about?: string;
+  /** Special title: 'auto' picks from interests (titleIndex chooses among suggestions), 'custom' uses customTitle, 'off' hides it. */
+  titleMode?: 'auto' | 'custom' | 'off';
+  titleIndex?: number;
+  customTitle?: string;
   createdAt: number;
   updatedAt: number;
 }
@@ -201,6 +210,12 @@ export interface Settings {
   emergencyNumber: string;
   medicalInfo: string; // free text shown on the emergency card (entered by user)
   homeAddress: string;
+  /** Brightness: follow the phone (default) or use the app's own level (0.1 – 1). */
+  brightnessFollowPhone: boolean;
+  brightness: number;
+  /** App-level switches – the app does not use these features when they are off. */
+  micEnabled: boolean;
+  cameraEnabled: boolean;
 }
 
 export interface Collections {

@@ -8,9 +8,11 @@ android {
 }
 
 dependencies {
+    implementation project(':capacitor-community-screen-brightness')
     implementation project(':capacitor-community-speech-recognition')
     implementation project(':capacitor-community-text-to-speech')
     implementation project(':capacitor-app')
+    implementation project(':capacitor-native-settings')
 
 }
 

@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { Camera, ImagePlus, X } from 'lucide-react';
 import { useT } from '../i18n';
+import { useSettings } from '../store/store';
 import { compressImage } from '../lib/image';
 import { cx } from '../lib/util';
 import { Modal } from './ui';
@@ -14,6 +15,7 @@ export function MedPhotoPicker({ value, onChange }: { value: string[]; onChange:
   const camRef = useRef<HTMLInputElement>(null);
   const galRef = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
+  const cameraOn = useSettings().cameraEnabled;
   const full = value.length >= MAX_MED_PHOTOS;
 
   const onFiles = async (files: FileList | null) => {
@@ -54,7 +56,7 @@ export function MedPhotoPicker({ value, onChange }: { value: string[]; onChange:
       )}
       {!full && (
         <div className="flex flex-wrap gap-2">
-          <button type="button" className={btn} disabled={busy} onClick={() => camRef.current?.click()}><Camera size={20} aria-hidden /> {t('med_photo_take')}</button>
+          {cameraOn && <button type="button" className={btn} disabled={busy} onClick={() => camRef.current?.click()}><Camera size={20} aria-hidden /> {t('med_photo_take')}</button>}
           <button type="button" className={btn} disabled={busy} onClick={() => galRef.current?.click()}><ImagePlus size={20} aria-hidden /> {t('med_photo_choose')}</button>
         </div>
       )}

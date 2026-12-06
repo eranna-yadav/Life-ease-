@@ -122,6 +122,25 @@ const en = {
   med_photo_hint: 'Add a photo of the strip, box or tablet so it is easy to recognise. Up to 2 photos.',
   med_photo_check: 'The photo only helps you recognise your medicine. Always check the name on the strip. LIFE-EASE does not identify medicines from photos.',
   med_photo_strip: 'Strip / box', med_photo_tablet: 'Tablet', med_photo_view: 'Show larger photo', med_photo_error: 'Could not read this photo. Please try another one.',
+  // profile page
+  nav_profile: 'Profile', profile_myTitle: 'My special title', profile_tryAnother: 'Try another', profile_ownTitle: 'Write my own title',
+  profile_titleOff: 'Hide my title', profile_titleOn: 'Show a special title', profile_titleHint: 'Your title is made from your interests. Change it any time.',
+  profile_age: 'Age', profile_interests: 'Interests', profile_hobbies: 'Hobbies', profile_about: 'About me', profile_edit: 'Edit profile',
+  profile_switch: 'Switch person', profile_addMore: 'Add your interests to get a special title!',
+  profile_privacy: 'These details stay on this device. They are not shared with family or sent to the AI.', profile_notSet: 'Not added yet',
+  // settings: brightness & permissions
+  settings_open: 'App settings', settings_brightness: 'Brightness', bright_follow: 'Use phone brightness', bright_level: 'Brightness level',
+  bright_nativeNote: 'Changes the screen brightness while LIFE-EASE is open. Your phone setting comes back when you turn this off.',
+  bright_webNote: 'In a web browser LIFE-EASE cannot change your screen brightness; it can only dim its own page.',
+  settings_permissions: 'Permissions', perm_mic: 'Microphone', perm_mic_desc: 'Speaking to EASE, voice navigation and voice notes',
+  perm_camera: 'Camera', perm_camera_desc: 'Taking medicine photos', perm_notif: 'Notifications', perm_notif_desc: 'Reminders while the app is in the background',
+  perm_useInApp: 'Use in LIFE-EASE', perm_phone: 'Phone permission', perm_allowed: 'Allowed', perm_blocked: 'Blocked', perm_ask: 'Not asked yet',
+  perm_unsupported: 'Not available here', perm_unknown: 'Unknown', perm_allow: 'Allow', perm_openSettings: 'Open phone settings',
+  perm_offNote: 'Turning a switch off stops LIFE-EASE using it. To remove the phone permission completely, open phone settings → Permissions.',
+  perm_webNote: 'In a browser, change permissions with the lock icon next to the web address.',
+  perm_cameraNative: 'Photos are taken with your phone’s camera app, so LIFE-EASE does not ask for camera permission.',
+  perm_notifNative: 'In the Android app, reminders appear inside the app while it is open.',
+  perm_micOff: 'The microphone is turned off. You can turn it on in Settings → Permissions.',
 };
 export default en;
 export type Dict = typeof en;

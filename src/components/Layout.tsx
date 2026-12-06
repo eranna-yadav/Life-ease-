@@ -2,10 +2,10 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { NavLink, Link, useNavigate, useLocation } from 'react-router-dom';
 import {
   House, ListChecks, Bell, CalendarDays, Search, Smile, BookOpen, Trophy, Lightbulb, UtensilsCrossed, Users, NotebookPen, Settings,
-  Network, Bot, ShieldCheck, Gamepad2, GraduationCap, Menu, Cloud, CloudOff, WifiOff, Phone, Mic,
+  Network, Bot, ShieldCheck, UserRound, Gamepad2, GraduationCap, Menu, Cloud, CloudOff, WifiOff, Phone, Mic,
 } from 'lucide-react';
 import { useT, LANGUAGES, type TKey } from '../i18n';
-import { useActiveProfile, useSettings, updateSettings, setActiveProfile } from '../store/store';
+import { useActiveProfile, useSettings, updateSettings } from '../store/store';
 import type { Mode } from '../store/types';
 import { SOSButton } from './SOS';
 import { Modal } from './ui';
@@ -37,13 +37,14 @@ const ALL: Record<string, Item> = {
   notes: { to: '/notes', key: 'nav_notes', icon: NotebookPen },
   ai: { to: '/ease', key: 'nav_ai', icon: Bot },
   safety: { to: '/safety', key: 'nav_safety', icon: ShieldCheck },
+  profile: { to: '/profile', key: 'nav_profile', icon: UserRound },
   settings: { to: '/settings', key: 'nav_settings', icon: Settings },
   system: { to: '/how-it-works', key: 'nav_system', icon: Network },
 };
 const ORDER: Record<Mode, string[]> = {
-  kids: ['home', 'routines', 'ai', 'mood', 'homework', 'games', 'guides', 'journey', 'food', 'reminders', 'belongings', 'calendar', 'contacts', 'safety', 'notes', 'family', 'settings', 'system'],
-  elderly: ['home', 'reminders', 'ai', 'belongings', 'contacts', 'food', 'calendar', 'mood', 'routines', 'guides', 'smarthome', 'journey', 'notes', 'safety', 'family', 'settings', 'system'],
-  caregiver: ['home', 'family', 'reminders', 'ai', 'calendar', 'routines', 'contacts', 'food', 'safety', 'mood', 'notes', 'smarthome', 'journey', 'belongings', 'guides', 'settings', 'system'],
+  kids: ['home', 'routines', 'ai', 'mood', 'homework', 'games', 'guides', 'journey', 'food', 'reminders', 'belongings', 'calendar', 'contacts', 'safety', 'notes', 'family', 'profile', 'settings', 'system'],
+  elderly: ['home', 'reminders', 'ai', 'belongings', 'contacts', 'food', 'calendar', 'mood', 'routines', 'guides', 'smarthome', 'journey', 'notes', 'safety', 'family', 'profile', 'settings', 'system'],
+  caregiver: ['home', 'family', 'reminders', 'ai', 'calendar', 'routines', 'contacts', 'food', 'safety', 'mood', 'notes', 'smarthome', 'journey', 'belongings', 'guides', 'profile', 'settings', 'system'],
 };
 const BOTTOM: Record<Mode, string[]> = { kids: ['home', 'routines', 'ai', 'mood'], elderly: ['home', 'reminders', 'ai', 'belongings'], caregiver: ['home', 'family', 'reminders', 'ai'] };
 
@@ -109,7 +110,6 @@ export function Layout({ children }: { children: ReactNode }) {
   const online = useOnline();
   const [more, setMore] = useState(false);
   const loc = useLocation();
-  const nav = useNavigate();
   const mode: Mode = profile?.mode || 'caregiver';
   const items = ORDER[mode].map((k) => ALL[k]);
   useEffect(() => { setMore(false); }, [loc.pathname]);
@@ -143,19 +143,24 @@ export function Layout({ children }: { children: ReactNode }) {
           </Link>
           <BackButton />
           <HomeButton className="hidden min-[360px]:flex" />
-          {profile && (
-            <button onClick={() => { setActiveProfile(null); nav('/'); }} className="flex min-w-0 shrink items-center gap-2 rounded-full bg-white dark:bg-slate-800 border border-teal-100 dark:border-slate-700 pl-1 pr-1 min-[400px]:pr-3 py-1 min-h-[44px]" aria-label={t('nav_switchProfile')} title={t('nav_switchProfile')}>
-              <span className="text-2xl" aria-hidden>{profile.avatar}</span>
-              <span className="hidden min-[400px]:block min-w-0 font-bold text-ink-900 dark:text-white max-w-[6rem] sm:max-w-[9rem] truncate">{profile.name}</span>
-            </button>
-          )}
           <div className="flex-1" />
           <SyncPill />
           <label className="sr-only" htmlFor="lang">{t('settings_language')}</label>
           <select id="lang" value={settings.language} onChange={(e) => updateSettings({ language: e.target.value as typeof settings.language })} className="rounded-full border-2 border-teal-200 bg-white dark:bg-slate-800 dark:border-slate-600 dark:text-white px-1.5 sm:px-3 py-2 text-sm sm:text-base font-bold min-h-[44px] max-w-[6rem] sm:max-w-none">
             {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.native}</option>)}
           </select>
-          {settings.voiceNavigation && <VoiceNav />}
+          {settings.voiceNavigation && settings.micEnabled && <VoiceNav />}
+          {profile && (
+            <NavLink
+              to="/profile"
+              aria-label={`${t('nav_profile')}: ${profile.name}`}
+              title={`${t('nav_profile')}: ${profile.name}`}
+              className={({ isActive }) => cx('flex shrink-0 flex-col sm:flex-row items-center justify-center sm:gap-2 rounded-2xl sm:rounded-full border-2 px-1.5 sm:pl-1 sm:pr-3 py-0.5 sm:py-1 min-h-[44px] min-w-[46px] focus-visible:ring-4 focus-visible:ring-teal-300', isActive ? 'bg-teal-600 border-teal-600 text-white' : 'bg-white dark:bg-slate-800 border-teal-200 dark:border-slate-600 text-teal-800 dark:text-teal-100')}
+            >
+              <span className="text-xl sm:text-2xl leading-none" aria-hidden>{profile.avatar}</span>
+              <span className="text-[10px] sm:text-sm font-extrabold leading-tight">{t('nav_profile')}</span>
+            </NavLink>
+          )}
           <SOSButton compact className="shrink-0" />
         </header>
         {!online && (
