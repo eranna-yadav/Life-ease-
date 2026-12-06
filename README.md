@@ -97,3 +97,7 @@ Local emulators: `firebase emulators:start` and set `VITE_USE_FIREBASE_EMULATORS
 - Calls use `tel:` after confirmation and the app states it cannot verify the call connected.
 
 See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) and [`docs/DESIGN_PROCESS.md`](docs/DESIGN_PROCESS.md).
+
+## Credits
+
+- 3D avatar and mood artwork: [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT licence, copy in `public/emoji3d/LICENSE-fluentui-emoji.txt`). Images are bundled locally (`public/emoji3d`, ~260 KB) so they work offline and in the APK.

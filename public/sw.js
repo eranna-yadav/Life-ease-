@@ -3,8 +3,9 @@
  *   guides and notes (stored on-device) remain usable without internet.
  * - Shows push notifications sent through Firebase Cloud Messaging.
  * Cloud AI and remote notifications still need an internet connection. */
-const CACHE = 'life-ease-v1';
-const SHELL = ['/', '/index.html', '/icon.svg', '/manifest.webmanifest'];
+const CACHE = 'life-ease-v2';
+const SHELL = ['/', '/index.html', '/icon.svg', '/manifest.webmanifest',
+  ...['lion', 'panda', 'unicorn', 'tiger', 'frog', 'monkey', 'fox', 'rabbit', 'rocket', 'soccer', 'old-woman', 'old-man', 'older-person', 'cherry-blossom', 'sunflower', 'lotus', 'dove', 'herb', 'woman', 'man', 'person', 'woman-health-worker', 'home', 'green-heart', 'happy', 'sad', 'worried', 'lonely', 'scared', 'angry', 'confused', 'stressed'].map((n) => `/emoji3d/${n}.webp`)];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

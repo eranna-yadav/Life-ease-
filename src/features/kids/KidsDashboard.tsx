@@ -13,6 +13,7 @@ import { SpeakButton } from '../../components/Voice';
 import { getNextTask } from '../../lib/easeContext';
 import { hmToMinutes, nowHM, todayKey, cx } from '../../lib/util';
 import { toast } from '../../components/Toast';
+import { Emoji3D } from '../../components/Emoji3D';
 
 export function greetingKey() {
   const h = new Date().getHours();
@@ -47,7 +48,7 @@ export default function KidsDashboard() {
   return (
     <div className="space-y-6">
       <section className="rounded-4xl bg-gradient-to-br from-yellow-200 via-orange-100 to-pink-200 dark:from-indigo-900 dark:via-purple-900 dark:to-pink-900 p-6 sm:p-8 shadow-soft relative overflow-hidden">
-        <span className="absolute -right-4 -top-6 text-[9rem] opacity-30 select-none" aria-hidden>{profile.avatar}</span>
+        <Emoji3D emoji={profile.avatar} size={150} className="absolute -right-4 -top-4 opacity-40" />
         <p className="font-bold text-orange-800 dark:text-orange-200">{t(greetingKey())}, {profile.name}! 👋</p>
         <h1 className="font-display text-4xl font-extrabold text-ink-900 dark:text-white">{t('kids_title')}</h1>
         <div className="mt-5 flex flex-wrap items-center gap-6">
@@ -92,7 +93,7 @@ export default function KidsDashboard() {
             <div className="grid grid-cols-4 gap-2">
               {MOODS.map((m) => (
                 <Link key={m.key} to={`/mood?m=${m.key}`} className={cx('grid place-items-center rounded-2xl border-2 p-2 text-center', m.color)} aria-label={t(`mood_${m.key}` as 'mood_happy')}>
-                  <span className="text-3xl" aria-hidden>{m.emoji}</span>
+                  <Emoji3D emoji={m.emoji} size={36} />
                   <span className="text-[11px] font-bold">{t(`mood_${m.key}` as 'mood_happy')}</span>
                 </Link>
               ))}

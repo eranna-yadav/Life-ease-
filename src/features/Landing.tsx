@@ -10,6 +10,7 @@ import type { Mode, Profile } from '../store/types';
 import { toast } from '../components/Toast';
 import { SOSButton } from '../components/SOS';
 import { cx } from '../lib/util';
+import { Emoji3D } from '../components/Emoji3D';
 
 const MODES: { mode: Mode; emoji: string; key: 'nav_kids' | 'nav_elderly' | 'nav_family'; desc: 'landing_kidsDesc' | 'landing_elderlyDesc' | 'landing_familyDesc'; cls: string }[] = [
   { mode: 'kids', emoji: '🧒', key: 'nav_kids', desc: 'landing_kidsDesc', cls: 'from-yellow-200 via-orange-100 to-pink-200' },
@@ -81,7 +82,7 @@ export default function Landing() {
                 <div key={p.id} className="relative group">
                   <button onClick={() => enter(p)} className="w-full rounded-3xl bg-white dark:bg-slate-800 border-2 border-teal-100 dark:border-slate-700 p-5 text-center hover:border-teal-400 hover:-translate-y-0.5 transition shadow-soft focus-visible:ring-4 focus-visible:ring-teal-300">
                     {isDemoProfile(p.id) && <span className="absolute top-2 left-2 rounded-full bg-amber-100 text-amber-900 dark:bg-amber-900/50 dark:text-amber-100 px-2 py-0.5 text-xs font-bold">Demo</span>}
-                    <span className="block text-5xl mb-2" aria-hidden>{p.avatar}</span>
+                    <Emoji3D emoji={p.avatar} size={64} className="mx-auto mb-2" />
                     <span className="block font-extrabold text-lg">{p.name}</span>
                     <span className="block text-sm text-ink-500 dark:text-slate-400">{t(p.mode === 'kids' ? 'nav_kids' : p.mode === 'elderly' ? 'nav_elderly' : 'nav_family')}</span>
                   </button>

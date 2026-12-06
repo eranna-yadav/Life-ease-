@@ -12,6 +12,7 @@ import { speak } from '../../lib/voice';
 import { cx } from '../../lib/util';
 import { toast } from '../../components/Toast';
 import { useSettings } from '../../store/store';
+import { Emoji3D } from '../../components/Emoji3D';
 
 export default function MoodPage() {
   const { t, p, lang } = useT();
@@ -44,7 +45,7 @@ export default function MoodPage() {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6" role="radiogroup" aria-label={t('mood_ask')}>
         {MOODS.map((m) => (
           <button key={m.key} role="radio" aria-checked={mood === m.key} onClick={() => choose(m.key)} className={cx('rounded-3xl border-4 p-4 text-center transition hover:-translate-y-0.5 min-h-[120px]', m.color, mood === m.key ? 'ring-4 ring-teal-400 scale-[1.03]' : 'border-transparent')}>
-            <span className="block text-5xl" aria-hidden>{m.emoji}</span>
+            <Emoji3D emoji={m.emoji} size={64} className="mx-auto" />
             <span className="block font-extrabold text-lg mt-1">{t(`mood_${m.key}` as 'mood_happy')}</span>
           </button>
         ))}
@@ -88,7 +89,7 @@ export default function MoodPage() {
           <ul className="flex flex-wrap gap-3">
             {entries.slice(0, 14).map((e) => (
               <li key={e.id} className="rounded-2xl bg-white dark:bg-slate-700 border border-teal-100 dark:border-slate-600 px-3 py-2 text-center min-w-[84px]" title={e.note}>
-                <span className="text-3xl block" aria-hidden>{MOODS.find((m) => m.key === e.mood)?.emoji}</span>
+                <Emoji3D emoji={MOODS.find((m) => m.key === e.mood)?.emoji || ''} size={36} className="mx-auto block" />
                 <span className="text-xs font-bold block">{t(`mood_${e.mood}` as 'mood_happy')}</span>
                 <span className="text-[11px] text-ink-500 dark:text-slate-400">{new Date(e.createdAt).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}{e.shareWithFamily ? ' · 👪' : ''}</span>
               </li>

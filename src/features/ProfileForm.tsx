@@ -6,11 +6,12 @@ import type { Lang, Mode, Profile } from '../store/types';
 import { starterFor } from '../store/seed';
 import { toast } from '../components/Toast';
 import { cx } from '../lib/util';
+import { Emoji3D } from '../components/Emoji3D';
 
 const AVATARS: Record<Mode, string[]> = {
   kids: ['🦁', '🐼', '🦄', '🐯', '🐸', '🐵', '🦊', '🐰', '🚀', '⚽'],
   elderly: ['👵', '👴', '🧓', '🌸', '🌻', '🪷', '🕊️', '🌿'],
-  caregiver: ['👩', '👨', '🧑', '👩‍⚕️', '👨‍👩‍👧', '💚'],
+  caregiver: ['👩', '👨', '🧑', '👩‍⚕️', '🏡', '💚'],
 };
 
 export function ProfileForm({ initialMode = 'kids', onDone, existing }: { initialMode?: Mode; onDone: (p: Profile) => void; existing?: Profile }) {
@@ -52,7 +53,7 @@ export function ProfileForm({ initialMode = 'kids', onDone, existing }: { initia
         <legend className="font-bold mb-2">{t('profile_avatar')}</legend>
         <div className="flex flex-wrap gap-2">
           {AVATARS[mode].map((a) => (
-            <button type="button" key={a} onClick={() => setAvatar(a)} aria-pressed={avatar === a} aria-label={a} className={cx('h-14 w-14 rounded-2xl text-3xl border-2', avatar === a ? 'border-teal-500 bg-teal-50 dark:bg-teal-900/40' : 'border-transparent bg-white dark:bg-slate-800')}>{a}</button>
+            <button type="button" key={a} onClick={() => setAvatar(a)} aria-pressed={avatar === a} aria-label={a} className={cx('grid h-16 w-16 place-items-center rounded-2xl border-2', avatar === a ? 'border-teal-500 bg-teal-50 dark:bg-teal-900/40' : 'border-transparent bg-white dark:bg-slate-800')}><Emoji3D emoji={a} size={44} /></button>
           ))}
         </div>
       </fieldset>

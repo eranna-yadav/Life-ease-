@@ -12,6 +12,7 @@ import { todayKey, formatTime, cx } from '../../lib/util';
 import { useAuth } from '../../lib/auth';
 import { createFamilyGroup, requestJoin, approveMember, watchFamilyGroups, remoteLinkId } from '../../lib/sync';
 import { toast } from '../../components/Toast';
+import { Emoji3D } from '../../components/Emoji3D';
 
 const PERMS: SharePermission[] = ['progress', 'mood', 'reminders', 'appointments', 'notes', 'food', 'sos', 'manage_reminders'];
 
@@ -82,7 +83,7 @@ function MemberCard({ owner, viewer, onPerms, onRemind }: { owner: Profile; view
   return (
     <Card className="flex flex-col gap-3">
       <div className="flex items-center gap-3">
-        <span className="text-5xl" aria-hidden>{owner.avatar}</span>
+        <Emoji3D emoji={owner.avatar} size={56} />
         <div className="flex-1">
           <h2 className="font-display text-2xl font-extrabold">{owner.name}</h2>
           <p className="text-sm text-ink-500 dark:text-slate-400">{t(owner.mode === 'kids' ? 'nav_kids' : owner.mode === 'elderly' ? 'nav_elderly' : 'nav_family')}</p>
@@ -95,7 +96,7 @@ function MemberCard({ owner, viewer, onPerms, onRemind }: { owner: Profile; view
         <ul className="space-y-2 text-sm">
           {perms.includes('progress') && <li className="flex justify-between rounded-xl bg-mint-50 dark:bg-slate-700 px-3 py-2"><span>✅ {t('perm_progress')}</span><b>{summary.done}/{summary.tasksTotal}</b></li>}
           {perms.includes('reminders') && summary.meds > 0 && <li className="flex justify-between rounded-xl bg-sky-50 dark:bg-slate-700 px-3 py-2"><span>💊 {t('elderly_medicines')}</span><b>{summary.medsTaken}/{summary.meds}</b></li>}
-          {perms.includes('mood') && <li className="flex justify-between rounded-xl bg-yellow-50 dark:bg-slate-700 px-3 py-2"><span>💛 {t('perm_mood')}</span><b>{summary.mood ? `${MOODS.find((m) => m.key === summary.mood!.mood)?.emoji} ${t(`mood_${summary.mood.mood}` as 'mood_happy')}` : '—'}</b></li>}
+          {perms.includes('mood') && <li className="flex justify-between rounded-xl bg-yellow-50 dark:bg-slate-700 px-3 py-2"><span>💛 {t('perm_mood')}</span><b>{summary.mood ? <span className="inline-flex items-center gap-1"><Emoji3D emoji={MOODS.find((m) => m.key === summary.mood!.mood)?.emoji || ''} size={24} />{t(`mood_${summary.mood.mood}` as 'mood_happy')}</span> : '—'}</b></li>}
           {perms.includes('appointments') && <li className="flex justify-between rounded-xl bg-purple-50 dark:bg-slate-700 px-3 py-2"><span>📅 {t('cal_upcoming')}</span><b className="text-right">{summary.appt ? `${summary.appt.title} · ${summary.appt.date} ${formatTime(summary.appt.time)}` : '—'}</b></li>}
           {perms.includes('sos') && summary.sos.length > 0 && <li className="rounded-xl bg-red-50 text-red-900 dark:bg-red-900/40 dark:text-red-100 px-3 py-2 font-bold">🆘 {summary.sos.length} {t('family_requests').toLowerCase()} (24h)</li>}
         </ul>
@@ -249,7 +250,7 @@ function RemoteShareRow({ owner, memberUid, memberName, myUid }: { owner: Profil
   const [perms, setPerms] = useState<SharePermission[]>(link?.status === 'approved' ? link.permissions : []);
   return (
     <div className="rounded-2xl border border-teal-100 dark:border-slate-700 p-3 mb-3">
-      <p className="font-bold mb-2">{owner.avatar} {owner.name} → {memberName}</p>
+      <p className="font-bold mb-2 flex items-center gap-2"><Emoji3D emoji={owner.avatar} size={28} /> {owner.name} → {memberName}</p>
       <div className="flex flex-wrap gap-2">
         {PERMS.map((p) => (
           <button key={p} aria-pressed={perms.includes(p)} onClick={() => setPerms((x) => (x.includes(p) ? x.filter((y) => y !== p) : [...x, p]))} className={cx('rounded-full px-3 py-1.5 text-sm font-bold border-2', perms.includes(p) ? 'bg-teal-600 text-white border-teal-600' : 'border-teal-200')}>{t(`perm_${p}` as 'perm_mood')}</button>
