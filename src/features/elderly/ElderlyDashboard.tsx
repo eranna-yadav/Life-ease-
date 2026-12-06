@@ -15,7 +15,6 @@ import { greetingKey } from '../kids/KidsDashboard';
 import { toast } from '../../components/Toast';
 import { speak } from '../../lib/voice';
 import type { MealSlot } from '../../store/types';
-import { Emoji3D } from '../../components/Emoji3D';
 
 export default function ElderlyDashboard() {
   const { t, lang, p } = useT();
@@ -65,7 +64,7 @@ export default function ElderlyDashboard() {
     <div className="space-y-6 text-lg">
       <section className="rounded-4xl bg-gradient-to-br from-mint-100 via-white to-sky-100 dark:from-slate-800 dark:via-slate-800 dark:to-slate-700 border-2 border-teal-100 dark:border-slate-700 p-6 sm:p-8 shadow-soft flex flex-wrap items-center gap-6">
         <div className="flex-1 min-w-[240px]">
-          <p className="text-xl font-bold text-teal-800 dark:text-teal-200">{t(greetingKey())}, {profile.name} <Emoji3D emoji={profile.avatar} size={32} className="align-middle" /></p>
+          <p className="text-xl font-bold text-teal-800 dark:text-teal-200">{t(greetingKey())}, {profile.name} {profile.avatar}</p>
           <p className="font-display text-5xl sm:text-6xl font-extrabold text-ink-900 dark:text-white mt-1" aria-live="off">{now.toLocaleTimeString(speechLang(lang), { hour: 'numeric', minute: '2-digit' })}</p>
           <p className="text-xl text-ink-700 dark:text-slate-300">{now.toLocaleDateString(speechLang(lang), { weekday: 'long', day: 'numeric', month: 'long' })}</p>
         </div>

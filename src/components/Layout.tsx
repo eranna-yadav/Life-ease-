@@ -17,7 +17,6 @@ import { routeForSpeech } from '../lib/offlineEase';
 import { speechLang } from '../i18n';
 import { toast } from './Toast';
 import { BackButton, HomeButton } from './BackButton';
-import { Emoji3D } from './Emoji3D';
 
 type Item = { to: string; key: TKey; icon: typeof House };
 const ALL: Record<string, Item> = {
@@ -146,7 +145,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <HomeButton className="hidden min-[360px]:flex" />
           {profile && (
             <button onClick={() => { setActiveProfile(null); nav('/'); }} className="flex items-center gap-2 rounded-full bg-white dark:bg-slate-800 border border-teal-100 dark:border-slate-700 pl-1 pr-1 min-[400px]:pr-3 py-1 min-h-[44px]" aria-label={t('nav_switchProfile')} title={t('nav_switchProfile')}>
-              <Emoji3D emoji={profile.avatar} size={34} />
+              <span className="text-2xl" aria-hidden>{profile.avatar}</span>
               <span className="hidden min-[400px]:block font-bold text-ink-900 dark:text-white max-w-[6rem] sm:max-w-[9rem] truncate">{profile.name}</span>
             </button>
           )}
