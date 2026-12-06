@@ -108,3 +108,11 @@ Medicine reminders can hold up to 2 photos (strip/box and tablet), taken with th
 - Calls use `tel:` after confirmation and the app states it cannot verify the call connected.
 
 See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) and [`docs/DESIGN_PROCESS.md`](docs/DESIGN_PROCESS.md).
+
+## Reminder sounds & wake-up alarm
+
+- Every reminder has a sound (Soft chime, Happy marimba, Sunrise music box, Bright bells) with a play button to listen first. The sounds were made for LIFE-EASE (`public/sounds`, `android/app/src/main/res/raw`).
+- **Wake-up alarm** page (`/alarms`, also on the home page): time, days (Every day / Mon–Fri), label, sound and snooze (5/10/15 min). The alarm screen loops the sound until Stop or Snooze; the sunrise tune starts softly and gets louder.
+- **Android app:** reminders and alarms are scheduled with Android's AlarmManager (`@capacitor/local-notifications`), so they ring at the set time even when LIFE-EASE is closed, the screen is locked or the phone was restarted. Wake-up alarms use the alarm volume and keep ringing until answered (small patch in `patches/`). Notifications offer Snooze and Done.
+- Needs: notification permission and “Alarms & reminders” (exact alarm) permission – the Reminders and Alarm pages show buttons for both.
+- Honest limits: nothing can ring while a phone is fully switched off; some phones' battery savers can delay apps (set battery to “Unrestricted”). In a browser, reminders ring only while the app is open. Demo-family reminders are never scheduled on the phone.

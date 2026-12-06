@@ -3,7 +3,7 @@
  *   guides and notes (stored on-device) remain usable without internet.
  * - Shows push notifications sent through Firebase Cloud Messaging.
  * Cloud AI and remote notifications still need an internet connection. */
-const CACHE = 'life-ease-v4';
+const CACHE = 'life-ease-v5';
 const SHELL = ['/', '/index.html', '/icon.svg', '/manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {

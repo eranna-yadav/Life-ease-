@@ -62,6 +62,7 @@ export interface Task extends Base {
 }
 
 export type ReminderKind = 'medicine' | 'water' | 'meal' | 'wake' | 'hygiene' | 'school' | 'bedtime' | 'custom';
+export type ReminderSound = 'chime' | 'marimba' | 'sunrise' | 'bells';
 export interface Reminder extends Base {
   kind: ReminderKind;
   title: string;
@@ -77,6 +78,10 @@ export interface Reminder extends Base {
   photos?: string[];
   enabled: boolean;
   createdBy: string;
+  /** Sound to ring with (defaults by kind). */
+  sound?: ReminderSound;
+  /** Wake-up alarms: minutes to snooze (default 10). */
+  snoozeMin?: number;
 }
 
 export interface Appointment extends Base {

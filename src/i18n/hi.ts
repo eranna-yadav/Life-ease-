@@ -41,7 +41,7 @@ const hi: Partial<Dict> = {
   routine_markDone: 'हो गया', routine_undo: 'वापस लें', routine_guide: 'मुझे दिखाओ कैसे',
   reminder_title: 'रिमाइंडर', reminder_new: 'नया रिमाइंडर', reminder_kind: 'प्रकार', reminder_time: 'समय', reminder_days: 'दिन', reminder_dose: 'खुराक (जैसा डॉक्टर ने लिखा)',
   reminder_verifiedBy: 'किसने जाँचा (आप / देखभालकर्ता / डॉक्टर)', reminder_enabled: 'चालू', reminder_permission: 'सूचनाएँ चालू करें',
-  reminder_permNote: 'लाइफ-ईज़ खुला होने पर रिमाइंडर दिखते हैं। बैकग्राउंड पुश के लिए Firebase Cloud Messaging जोड़ना ज़रूरी है।',
+  reminder_permNote: 'रिमाइंडर आपकी चुनी आवाज़ में बजते हैं। Android ऐप में लाइफ-ईज़ बंद होने पर भी बजते हैं।',
   kind_medicine: 'दवा', kind_water: 'पानी', kind_meal: 'भोजन', kind_wake: 'उठना', kind_hygiene: 'ब्रश / स्नान', kind_school: 'स्कूल', kind_bedtime: 'सोना', kind_custom: 'अन्य',
   reminder_due: 'रिमाइंडर', reminder_snooze: '10 मिनट बाद याद दिलाएँ',
   cal_title: 'कैलेंडर और अपॉइंटमेंट', cal_new: 'नया अपॉइंटमेंट', cal_date: 'तारीख', cal_location: 'जगह', cal_with: 'किसके साथ (डॉक्टर, शिक्षक…)', cal_upcoming: 'आने वाले',
@@ -112,6 +112,14 @@ const hi: Partial<Dict> = {
   perm_webNote: 'ब्राउज़र में वेब पते के पास ताले के आइकन से अनुमति बदलें।',
   perm_cameraNative: 'फ़ोटो आपके फ़ोन का कैमरा ऐप लेता है, इसलिए LIFE-EASE कैमरा की अनुमति नहीं माँगता।',
   perm_notifNative: 'Android ऐप में, ऐप खुला रहने पर रिमाइंडर ऐप के अंदर दिखते हैं।',
+  nav_alarms: 'जगाने वाला अलार्म', alarm_title: 'जगाने वाला अलार्म', alarm_new: 'नया अलार्म', alarm_label: 'नाम', alarm_sound: 'आवाज़', reminder_sound: 'आवाज़',
+  alarm_snooze: 'स्नूज़ समय', alarm_snoozeBtn: 'स्नूज़', alarm_stop: 'बंद करें', alarm_goodMorning: 'सुप्रभात', alarm_next: 'अगला अलार्म', alarm_in: 'बाकी',
+  alarm_none: 'अभी कोई अलार्म नहीं। मधुर धुन से जागने के लिए एक जोड़ें।', alarm_play: 'सुनें', alarm_stopPlay: 'रोकें', alarm_hours: 'घं', alarm_mins: 'मि', alarm_everyDay: 'रोज़', alarm_weekdays: 'सोम–शुक्र',
+  sound_chime: 'मधुर घंटी', sound_marimba: 'खुशनुमा मरिम्बा', sound_sunrise: 'सूर्योदय संगीत बॉक्स (धीरे शुरू)', sound_bells: 'तेज़ घंटियाँ',
+  bg_title: 'ऐप बंद होने पर भी बजेगा', bg_ready: 'तैयार: लाइफ-ईज़ बंद हो, स्क्रीन लॉक हो या फ़ोन रीस्टार्ट हुआ हो, तब भी रिमाइंडर और अलार्म समय पर बजेंगे।',
+  bg_needNotif: 'रिमाइंडर बजने के लिए सूचनाएँ चालू करें।', bg_needExact: 'ठीक मिनट पर बजने के लिए “अलार्म और रिमाइंडर” की अनुमति दें।', bg_allowNotif: 'सूचनाएँ चालू करें', bg_allowExact: 'सटीक अलार्म की अनुमति दें',
+  bg_off: 'फ़ोन पूरी तरह बंद हो तो कोई ऐप नहीं बज सकता। फ़ोन चालू रखें (रात में चार्जिंग पर)।', bg_battery: 'अगर अलार्म छूटे, तो फ़ोन सेटिंग में लाइफ-ईज़ की बैटरी “अप्रतिबंधित” करें।',
+  bg_web: 'ब्राउज़र में रिमाइंडर तभी बजते हैं जब लाइफ-ईज़ खुला हो। बंद होने पर भी बजाने के लिए Android ऐप इंस्टॉल करें।',
   perm_micOff: 'माइक्रोफ़ोन बंद है। आप इसे सेटिंग्स → अनुमतियाँ में चालू कर सकते हैं।',
 };
 export default hi;

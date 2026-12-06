@@ -31,6 +31,8 @@ import SettingsPage from './features/settings/SettingsPage';
 import ProfilePage from './features/profile/ProfilePage';
 import HowItWorks from './features/system/HowItWorks';
 import Games from './features/kids/Games';
+import Alarms from './features/alarms/Alarms';
+import { startNativeReminderSync } from './lib/nativeAlarms';
 
 function useApplyAccessibility() {
   const s = useSettings();
@@ -55,6 +57,7 @@ function RequireProfile({ children }: { children: ReactNode }) {
 
 export default function App() {
   useApplyAccessibility();
+  useEffect(() => startNativeReminderSync(), []);
   const loc = useLocation();
   useEffect(() => { window.scrollTo(0, 0); }, [loc.pathname]);
   useEffect(() => {
@@ -79,6 +82,7 @@ export default function App() {
         <Route path="/routines" element={page(<Routines />)} />
         <Route path="/homework" element={page(<Homework />)} />
         <Route path="/games" element={page(<Games />)} />
+        <Route path="/alarms" element={page(<Alarms />)} />
         <Route path="/reminders" element={page(<Reminders />)} />
         <Route path="/calendar" element={page(<CalendarPage />)} />
         <Route path="/belongings" element={page(<Belongings />)} />

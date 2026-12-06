@@ -50,7 +50,7 @@ const en = {
   // reminders
   reminder_title: 'Reminders', reminder_new: 'New reminder', reminder_kind: 'Type', reminder_time: 'Time', reminder_days: 'Days', reminder_dose: 'Dose (as prescribed)',
   reminder_verifiedBy: 'Checked by (you / caregiver / doctor)', reminder_enabled: 'On', reminder_permission: 'Allow notifications',
-  reminder_permNote: 'Reminders pop up while LIFE-EASE is open. Background push needs Firebase Cloud Messaging to be configured.',
+  reminder_permNote: 'Reminders ring with your chosen sound. In the Android app they ring even when LIFE-EASE is closed.',
   kind_medicine: 'Medicine', kind_water: 'Water', kind_meal: 'Meal', kind_wake: 'Wake up', kind_hygiene: 'Brush / bath', kind_school: 'School', kind_bedtime: 'Bedtime', kind_custom: 'Other',
   reminder_due: 'Reminder', reminder_snooze: 'Remind me in 10 min',
   // calendar
@@ -140,6 +140,14 @@ const en = {
   perm_webNote: 'In a browser, change permissions with the lock icon next to the web address.',
   perm_cameraNative: 'Photos are taken with your phone’s camera app, so LIFE-EASE does not ask for camera permission.',
   perm_notifNative: 'In the Android app, reminders appear inside the app while it is open.',
+  nav_alarms: 'Wake-up alarm', alarm_title: 'Wake-up alarm', alarm_new: 'New alarm', alarm_label: 'Label', alarm_sound: 'Sound', reminder_sound: 'Sound',
+  alarm_snooze: 'Snooze for', alarm_snoozeBtn: 'Snooze', alarm_stop: 'Stop', alarm_goodMorning: 'Good morning', alarm_next: 'Next alarm', alarm_in: 'in',
+  alarm_none: 'No alarms yet. Add one to wake up to a gentle tune.', alarm_play: 'Play', alarm_stopPlay: 'Stop', alarm_hours: 'h', alarm_mins: 'min', alarm_everyDay: 'Every day', alarm_weekdays: 'Mon–Fri',
+  sound_chime: 'Soft chime', sound_marimba: 'Happy marimba', sound_sunrise: 'Sunrise music box (starts soft)', sound_bells: 'Bright bells (loud)',
+  bg_title: 'Ring even when the app is closed', bg_ready: 'Ready: reminders and alarms ring at the set time even when LIFE-EASE is closed, the screen is locked or the phone was restarted.',
+  bg_needNotif: 'Allow notifications so reminders can ring.', bg_needExact: 'Allow “Alarms & reminders” so they ring at the exact minute.', bg_allowNotif: 'Allow notifications', bg_allowExact: 'Allow exact alarms',
+  bg_off: 'If the phone is fully switched off, no app can ring. Keep it on (and charging at night).', bg_battery: 'If an alarm is ever missed, set LIFE-EASE’s battery use to “Unrestricted” in the phone’s settings.',
+  bg_web: 'In a browser, reminders ring only while LIFE-EASE is open. Install the Android app so they ring when it is closed.',
   perm_micOff: 'The microphone is turned off. You can turn it on in Settings → Permissions.',
 };
 export default en;

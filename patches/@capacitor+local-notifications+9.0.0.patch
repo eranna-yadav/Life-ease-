@@ -1,0 +1,29 @@
+diff --git a/node_modules/@capacitor/local-notifications/android/src/main/kotlin/com/capacitorjs/plugins/localnotifications/LocalNotificationManager.kt b/node_modules/@capacitor/local-notifications/android/src/main/kotlin/com/capacitorjs/plugins/localnotifications/LocalNotificationManager.kt
+index 54407b7..67e2c31 100644
+--- a/node_modules/@capacitor/local-notifications/android/src/main/kotlin/com/capacitorjs/plugins/localnotifications/LocalNotificationManager.kt
++++ b/node_modules/@capacitor/local-notifications/android/src/main/kotlin/com/capacitorjs/plugins/localnotifications/LocalNotificationManager.kt
+@@ -210,6 +210,10 @@ class LocalNotificationManager(
+ 
+         createActionIntents(localNotification, mBuilder)
+         val buildNotification = mBuilder.build()
++        // LIFE-EASE: wake-up alarms keep ringing until the person opens or dismisses them.
++        if (channelId.startsWith("le_alarm")) {
++            buildNotification.flags = buildNotification.flags or android.app.Notification.FLAG_INSISTENT
++        }
+         // A one-shot `at` already in the past (isTriggered()) fires immediately
+         // instead of going through AlarmManager for a moment that's already gone —
+         // matching the legacy plugin, which fires it in-process right away rather
+diff --git a/node_modules/@capacitor/local-notifications/android/src/main/kotlin/com/capacitorjs/plugins/localnotifications/NotificationChannelManager.kt b/node_modules/@capacitor/local-notifications/android/src/main/kotlin/com/capacitorjs/plugins/localnotifications/NotificationChannelManager.kt
+index 51f6e74..a5cb491 100644
+--- a/node_modules/@capacitor/local-notifications/android/src/main/kotlin/com/capacitorjs/plugins/localnotifications/NotificationChannelManager.kt
++++ b/node_modules/@capacitor/local-notifications/android/src/main/kotlin/com/capacitorjs/plugins/localnotifications/NotificationChannelManager.kt
+@@ -80,7 +80,8 @@ class NotificationChannelManager {
+             }
+             val audioAttributes = AudioAttributes.Builder()
+                 .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+-                .setUsage(AudioAttributes.USAGE_NOTIFICATION)
++                // LIFE-EASE: wake-up alarm channels use the alarm stream (alarm volume, plays in silent mode).
++                .setUsage(if ((channel.getString(CHANNEL_ID) ?: "").startsWith("le_alarm")) AudioAttributes.USAGE_ALARM else AudioAttributes.USAGE_NOTIFICATION)
+                 .build()
+             val soundUri = Uri.parse(ContentResolver.SCHEME_ANDROID_RESOURCE + "://" + context.packageName + "/raw/" + sound)
+             notificationChannel.setSound(soundUri, audioAttributes)

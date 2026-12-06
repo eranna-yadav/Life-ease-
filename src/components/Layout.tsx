@@ -3,6 +3,7 @@ import { NavLink, Link, useNavigate, useLocation } from 'react-router-dom';
 import {
   House, ListChecks, Bell, CalendarDays, Search, Smile, BookOpen, Trophy, Lightbulb, UtensilsCrossed, Users, NotebookPen, Settings,
   Network, Bot, ShieldCheck, UserRound, Gamepad2, GraduationCap, Menu, Cloud, CloudOff, WifiOff, Phone, Mic,
+  AlarmClock,
 } from 'lucide-react';
 import { useT, LANGUAGES, type TKey } from '../i18n';
 import { useActiveProfile, useSettings, updateSettings } from '../store/store';
@@ -25,6 +26,7 @@ const ALL: Record<string, Item> = {
   homework: { to: '/homework', key: 'nav_homework', icon: GraduationCap },
   games: { to: '/games', key: 'nav_games', icon: Gamepad2 },
   reminders: { to: '/reminders', key: 'nav_reminders', icon: Bell },
+  alarms: { to: '/alarms', key: 'nav_alarms', icon: AlarmClock },
   calendar: { to: '/calendar', key: 'nav_calendar', icon: CalendarDays },
   belongings: { to: '/belongings', key: 'nav_belongings', icon: Search },
   mood: { to: '/mood', key: 'nav_mood', icon: Smile },
@@ -42,9 +44,9 @@ const ALL: Record<string, Item> = {
   system: { to: '/how-it-works', key: 'nav_system', icon: Network },
 };
 const ORDER: Record<Mode, string[]> = {
-  kids: ['home', 'routines', 'ai', 'mood', 'homework', 'games', 'guides', 'journey', 'food', 'reminders', 'belongings', 'calendar', 'contacts', 'safety', 'notes', 'family', 'profile', 'settings', 'system'],
-  elderly: ['home', 'reminders', 'ai', 'belongings', 'contacts', 'food', 'calendar', 'mood', 'routines', 'guides', 'smarthome', 'journey', 'notes', 'safety', 'family', 'profile', 'settings', 'system'],
-  caregiver: ['home', 'family', 'reminders', 'ai', 'calendar', 'routines', 'contacts', 'food', 'safety', 'mood', 'notes', 'smarthome', 'journey', 'belongings', 'guides', 'profile', 'settings', 'system'],
+  kids: ['home', 'routines', 'ai', 'mood', 'homework', 'games', 'guides', 'journey', 'food', 'reminders', 'alarms', 'belongings', 'calendar', 'contacts', 'safety', 'notes', 'family', 'profile', 'settings', 'system'],
+  elderly: ['home', 'reminders', 'alarms', 'ai', 'belongings', 'contacts', 'food', 'calendar', 'mood', 'routines', 'guides', 'smarthome', 'journey', 'notes', 'safety', 'family', 'profile', 'settings', 'system'],
+  caregiver: ['home', 'family', 'reminders', 'alarms', 'ai', 'calendar', 'routines', 'contacts', 'food', 'safety', 'mood', 'notes', 'smarthome', 'journey', 'belongings', 'guides', 'profile', 'settings', 'system'],
 };
 const BOTTOM: Record<Mode, string[]> = { kids: ['home', 'routines', 'ai', 'mood'], elderly: ['home', 'reminders', 'ai', 'belongings'], caregiver: ['home', 'family', 'reminders', 'ai'] };
 

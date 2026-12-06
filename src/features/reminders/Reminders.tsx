@@ -11,6 +11,10 @@ import { currentUser } from '../../lib/auth';
 import { toast } from '../../components/Toast';
 import { MicButton } from '../../components/Voice';
 import { MedPhotoPicker, MedPhotoThumb } from '../../components/MedicinePhoto';
+import { SoundPicker } from '../../components/SoundPicker';
+import { BackgroundRingCard } from '../../components/BackgroundRingCard';
+import { defaultSound } from '../../lib/sounds';
+import type { ReminderSound } from '../../store/types';
 
 const KINDS: ReminderKind[] = ['medicine', 'water', 'meal', 'wake', 'hygiene', 'school', 'bedtime', 'custom'];
 const EMOJI: Record<ReminderKind, string> = { medicine: '💊', water: '💧', meal: '🍽️', wake: '⏰', hygiene: '🪥', school: '🎒', bedtime: '🌙', custom: '🔔' };
@@ -26,13 +30,14 @@ export function ReminderForm({ profileId, createdBy, existing, onDone, ownerUid 
   const [verifiedBy, setVerifiedBy] = useState(existing?.verifiedBy || '');
   const [notes, setNotes] = useState(existing?.notes || '');
   const [photos, setPhotos] = useState<string[]>(existing?.photos || []);
+  const [sound, setSound] = useState<ReminderSound | undefined>(existing?.sound);
   const [err, setErr] = useState('');
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!title.trim()) return setErr(t('required'));
     if (!days.length) return setErr(t('reminder_days'));
     if (kind === 'medicine' && !verifiedBy.trim()) return setErr(t('reminder_verifiedBy'));
-    upsert('reminders', { id: existing?.id, profileId, kind, title: title.trim(), time, days, dose: kind === 'medicine' ? dose.trim() : undefined, verifiedBy: kind === 'medicine' ? verifiedBy.trim() : undefined, photos: kind === 'medicine' && photos.length ? photos : undefined, notes, enabled: existing?.enabled ?? true, createdBy, ...(ownerUid ? { _ownerUid: ownerUid } : {}) });
+    upsert('reminders', { id: existing?.id, profileId, kind, title: title.trim(), time, days, dose: kind === 'medicine' ? dose.trim() : undefined, verifiedBy: kind === 'medicine' ? verifiedBy.trim() : undefined, photos: kind === 'medicine' && photos.length ? photos : undefined, notes, sound: sound || defaultSound(kind), snoozeMin: existing?.snoozeMin, enabled: existing?.enabled ?? true, createdBy, ...(ownerUid ? { _ownerUid: ownerUid } : {}) });
     toast.success(t('saved'));
     onDone();
   };
@@ -68,6 +73,7 @@ export function ReminderForm({ profileId, createdBy, existing, onDone, ownerUid 
           <MedPhotoPicker value={photos} onChange={setPhotos} />
         </>
       )}
+      <SoundPicker value={sound || defaultSound(kind)} onChange={setSound} />
       <Field label={`${t('notes')} (${t('optional')})`}><Input value={notes} onChange={(e) => setNotes(e.target.value)} /></Field>
       {err && <p role="alert" className="text-red-600 font-bold">{err}</p>}
       <Button type="submit" size="lg" className="w-full">{t('save')}</Button>
@@ -101,6 +107,7 @@ export default function Reminders() {
           {perm === 'unsupported' && <span className="text-sm text-ink-500">This browser doesn’t support notifications; in-app alerts still work.</span>}
         </div>
       </Card>
+      <BackgroundRingCard />
       <div className="flex flex-wrap gap-2 mb-4">
         {(['all', ...KINDS] as const).map((k) => (
           <button key={k} aria-pressed={filter === k} onClick={() => setFilter(k)} className={cx('rounded-full px-3 py-1.5 font-bold text-sm min-h-[40px]', filter === k ? 'bg-teal-600 text-white' : 'bg-white dark:bg-slate-800 border border-teal-100 dark:border-slate-700')}>

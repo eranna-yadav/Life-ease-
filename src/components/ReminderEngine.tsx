@@ -11,10 +11,18 @@ import { logActivity } from '../lib/activity';
 import { firebaseConfigured } from '../lib/firebase';
 import { currentUser } from '../lib/auth';
 import { openSOS } from './SOS';
+import { playSound, stopSound, soundOf } from '../lib/sounds';
+import { nativeRemindersActive, snoozeNative } from '../lib/nativeAlarms';
 
 const FIRED_KEY = 'life-ease-fired';
 const loadFired = (): Record<string, number> => { try { return JSON.parse(localStorage.getItem(FIRED_KEY) || '{}'); } catch { return {}; } };
 const kindEmoji: Record<string, string> = { medicine: '💊', water: '💧', meal: '🍽️', wake: '⏰', hygiene: '🪥', school: '🎒', bedtime: '🌙', custom: '🔔' };
+
+/** Rings the reminder's chosen sound; wake-up alarms loop (and the sunrise tune starts softly). */
+const ring = (r: Reminder) => {
+  const snd = soundOf(r);
+  void playSound(snd, { loop: r.kind === 'wake', gentle: r.kind === 'wake' && snd === 'sunrise' }).then((ok) => { if (!ok) beep(); });
+};
 
 type Due = { kind: 'reminder'; r: Reminder; profileName: string } | { kind: 'appointment'; title: string; when: string } | { kind: 'checkin'; s: SafeHomeSession };
 
@@ -35,7 +43,7 @@ export function ReminderEngine() {
       const day = new Date().getDay();
       const add: Due[] = [];
       const profileIds = new Set(s.profiles.map((p) => p.id));
-      for (const r of s.reminders) {
+      for (const r of nativeRemindersActive() ? [] : s.reminders) {
         if (r.deleted || !r.enabled || !profileIds.has(r.profileId) || !r.days.includes(day)) continue;
         const key = `${today}:${r.id}`;
         const snoozeUntil = snoozed.current[r.id];
@@ -74,11 +82,12 @@ export function ReminderEngine() {
       localStorage.setItem(FIRED_KEY, JSON.stringify(Object.fromEntries(Object.entries(fired).filter(([k]) => k.startsWith(today) || k.startsWith('ci:')))));
       if (add.length) {
         setQueue((q) => [...q, ...add]);
-        beep();
+        const rem = add.find((d) => d.kind === 'reminder');
+        if (rem?.kind === 'reminder') ring(rem.r); else beep();
         for (const d of add) {
           const title = d.kind === 'reminder' ? `${kindEmoji[d.r.kind]} ${d.r.title}` : d.kind === 'appointment' ? `📅 ${d.title} – ${d.when}` : `🏠 ${t('sah_checkIn')}`;
           void showLocalNotification('LIFE-EASE', title);
-          if (store.get().settings.voiceGuidance) speak(d.kind === 'reminder' ? `${d.profileName}, ${d.r.title}${d.r.dose ? '. ' + d.r.dose : ''}` : title, speechLang(lang));
+          if (store.get().settings.voiceGuidance && !(d.kind === 'reminder' && d.r.kind === 'wake')) speak(d.kind === 'reminder' ? `${d.profileName}, ${d.r.title}${d.r.dose ? '. ' + d.r.dose : ''}` : title, speechLang(lang));
         }
       }
     };
@@ -87,29 +96,69 @@ export function ReminderEngine() {
     return () => clearInterval(id);
   }, [settings.remindersEnabled, lang, t]);
 
+  // Phone alarms (Android app): the system tells us when one fires while the app is open, or when one was tapped.
+  useEffect(() => {
+    const enqueue = (rid: string, withSound: boolean) => {
+      const s = store.get();
+      const r = s.reminders.find((x) => x.id === rid && !x.deleted);
+      if (!r) return;
+      const fired = loadFired();
+      fired[`${todayKey()}:${r.id}`] = Date.now();
+      localStorage.setItem(FIRED_KEY, JSON.stringify(fired));
+      setQueue((q) => (q.some((d) => d.kind === 'reminder' && d.r.id === rid) ? q : [...q, { kind: 'reminder', r, profileName: s.profiles.find((p) => p.id === r.profileId)?.name || '' }]));
+      if (withSound) {
+        ring(r);
+        if (store.get().settings.voiceGuidance && r.kind !== 'wake') speak(`${r.title}${r.dose ? '. ' + r.dose : ''}`, speechLang(lang));
+      }
+    };
+    const onDue = (e: Event) => enqueue((e as CustomEvent).detail.reminderId, true);
+    const onOpen = (e: Event) => {
+      const { reminderId, done } = (e as CustomEvent).detail as { reminderId: string; done?: boolean };
+      if (done) {
+        const r = store.get().reminders.find((x) => x.id === reminderId);
+        if (r) logActivity(r.profileId, r.kind === 'water' ? 'water' : 'reminder_done', r.title, `rem:${r.id}`);
+        return;
+      }
+      enqueue(reminderId, false);
+    };
+    window.addEventListener('life-ease-reminder-due', onDue);
+    window.addEventListener('life-ease-reminder-open', onOpen);
+    return () => { window.removeEventListener('life-ease-reminder-due', onDue); window.removeEventListener('life-ease-reminder-open', onOpen); };
+  }, [lang]);
+  useEffect(() => () => stopSound(), []);
+
   const cur = queue[0];
-  const dismiss = () => setQueue((q) => q.slice(1));
+  const dismiss = () => { stopSound(); setQueue((q) => q.slice(1)); };
   if (!cur) return null;
   return (
-    <Modal open onClose={dismiss} title={t('reminder_due')}>
+    <Modal open onClose={dismiss} title={cur.kind === 'reminder' && cur.r.kind === 'wake' ? `⏰ ${t('nav_alarms')}` : t('reminder_due')}>
       <div className="text-center">
         <BellRing className="mx-auto text-teal-600 animate-floaty" size={56} aria-hidden />
         {cur.kind === 'reminder' && (
           <>
-            {cur.r.kind === 'medicine' && cur.r.photos?.length ? (
+            {cur.r.kind === 'wake' ? (
+              <div className="my-3">
+                <p className="font-display text-6xl font-extrabold text-teal-700 dark:text-teal-300">{formatTime(cur.r.time)}</p>
+                <p className="text-2xl font-bold mt-2">{new Date().getHours() < 12 ? '☀️' : '🌙'} {t(new Date().getHours() < 12 ? 'greet_morning' : new Date().getHours() < 17 ? 'greet_afternoon' : 'greet_evening')}{cur.profileName ? `, ${cur.profileName}` : ''}</p>
+              </div>
+            ) : cur.r.kind === 'medicine' && cur.r.photos?.length ? (
               <div className="my-3 flex justify-center gap-3">
                 {cur.r.photos.map((src, i) => <img key={i} src={src} alt={`${cur.r.title} – ${i === 0 ? t('med_photo_strip') : t('med_photo_tablet')}`} className="h-36 w-36 rounded-3xl object-cover border-4 border-teal-200" />)}
               </div>
             ) : (
               <p className="text-6xl my-3" aria-hidden>{kindEmoji[cur.r.kind]}</p>
             )}
-            <p className="text-sm font-bold text-ink-500">{cur.profileName} · {formatTime(cur.r.time)}</p>
+            {cur.r.kind !== 'wake' && <p className="text-sm font-bold text-ink-500">{cur.profileName} · {formatTime(cur.r.time)}</p>}
             <p className="font-display text-3xl font-extrabold my-2">{cur.r.title}</p>
             {cur.r.dose && <p className="text-xl">{cur.r.dose}</p>}
             {cur.r.kind === 'medicine' && <p className="text-sm text-ink-500 mt-2">{t('elderly_medDisclaimer')}</p>}
             <div className="mt-6 grid gap-3">
-              <Button size="xl" onClick={() => { logActivity(cur.r.profileId, cur.r.kind === 'water' ? 'water' : 'reminder_done', cur.r.title, `rem:${cur.r.id}`); dismiss(); }}>✅ {cur.r.kind === 'medicine' ? t('elderly_takenMark') : t('done')}</Button>
-              <Button size="lg" variant="secondary" onClick={() => { snoozed.current[cur.r.id] = Date.now() + 10 * 60000; dismiss(); }}>⏰ {t('reminder_snooze')}</Button>
+              <Button size="xl" onClick={() => { logActivity(cur.r.profileId, cur.r.kind === 'water' ? 'water' : 'reminder_done', cur.r.title, `rem:${cur.r.id}`); dismiss(); }}>{cur.r.kind === 'wake' ? `⏹️ ${t('alarm_stop')}` : `✅ ${cur.r.kind === 'medicine' ? t('elderly_takenMark') : t('done')}`}</Button>
+              <Button size="lg" variant="secondary" onClick={() => {
+                const mins = cur.r.snoozeMin ?? 10;
+                if (nativeRemindersActive()) void snoozeNative(cur.r.id, mins); else snoozed.current[cur.r.id] = Date.now() + mins * 60000;
+                dismiss();
+              }}>⏰ {cur.r.kind === 'wake' ? `${t('alarm_snoozeBtn')} ${cur.r.snoozeMin ?? 10} ${t('minutes')}` : t('reminder_snooze')}</Button>
             </div>
           </>
         )}

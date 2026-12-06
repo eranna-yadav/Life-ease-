@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Settings } from 'lucide-react';
+import { Settings, AlarmClock } from 'lucide-react';
 import { useActiveProfile } from '../store/store';
 import { useT } from '../i18n';
 import KidsDashboard from './kids/KidsDashboard';
@@ -20,6 +20,7 @@ export default function Dashboard() {
           <Link to="/profile" aria-label={t('nav_profile')}><TitleBadge profile={p} /></Link>
           <div className="ml-auto flex flex-wrap justify-end gap-2">
             <Link to="/profile" className={chip}><span aria-hidden>{p.avatar}</span> {t('nav_profile')}</Link>
+            <Link to="/alarms" className={chip}><AlarmClock size={18} aria-hidden /> {t('nav_alarms')}</Link>
             <Link to="/settings" className={chip}><Settings size={18} aria-hidden /> {t('settings_open')}</Link>
           </div>
         </div>
