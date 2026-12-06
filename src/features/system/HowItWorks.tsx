@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { BackButton } from '../../components/BackButton';
 import { ArrowRight, ArrowDown } from 'lucide-react';
 import { useActiveProfile } from '../../store/store';
 import { firebaseConfigured } from '../../lib/firebase';
@@ -20,6 +21,7 @@ export default function HowItWorks() {
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 space-y-10">
       <header className="flex items-center gap-3">
+        <BackButton />
         <Link to={profile ? '/dashboard' : '/'} className="flex items-center gap-2"><img src="/icon.svg" alt="" className="h-10 w-10" /><span className="font-display text-2xl font-extrabold text-teal-800 dark:text-teal-200">LIFE-EASE</span></Link>
         <span className="text-ink-500">/ How it works</span>
       </header>

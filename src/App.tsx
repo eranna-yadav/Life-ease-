@@ -5,6 +5,7 @@ import { Layout } from './components/Layout';
 import { ToastHost } from './components/Toast';
 import { SOSHost } from './components/SOS';
 import { ReminderEngine } from './components/ReminderEngine';
+import { NativeBackHandler } from './components/BackButton';
 import Landing from './features/Landing';
 import Dashboard from './features/Dashboard';
 import KidsDashboard from './features/kids/KidsDashboard';
@@ -82,6 +83,7 @@ export default function App() {
         <Route path="/how-it-works" element={<HowItWorks />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      <NativeBackHandler />
       <SOSHost />
       <ReminderEngine />
       <ToastHost />
