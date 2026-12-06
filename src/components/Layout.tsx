@@ -16,7 +16,7 @@ import { listen, speechInputSupported } from '../lib/voice';
 import { routeForSpeech } from '../lib/offlineEase';
 import { speechLang } from '../i18n';
 import { toast } from './Toast';
-import { BackButton } from './BackButton';
+import { BackButton, HomeButton } from './BackButton';
 
 type Item = { to: string; key: TKey; icon: typeof House };
 const ALL: Record<string, Item> = {
@@ -137,21 +137,22 @@ export function Layout({ children }: { children: ReactNode }) {
 
       <div className="lg:pl-64">
         {/* Top bar */}
-        <header className="sticky top-0 z-30 flex items-center gap-2 sm:gap-3 px-3 sm:px-6 py-3 bg-cream-100/85 dark:bg-slate-950/85 backdrop-blur border-b border-teal-100/60 dark:border-slate-800">
-          <Link to="/" className="lg:hidden flex items-center gap-2" aria-label="LIFE-EASE home">
+        <header className="sticky top-0 z-30 flex items-center gap-1.5 sm:gap-3 px-2 sm:px-6 py-3 bg-cream-100/85 dark:bg-slate-950/85 backdrop-blur border-b border-teal-100/60 dark:border-slate-800">
+          <Link to="/" className="hidden sm:flex lg:hidden items-center gap-2" aria-label="LIFE-EASE home">
             <img src="/icon.svg" alt="" className="h-9 w-9" />
           </Link>
           <BackButton />
+          <HomeButton className="hidden min-[360px]:flex" />
           {profile && (
-            <button onClick={() => { setActiveProfile(null); nav('/'); }} className="flex items-center gap-2 rounded-full bg-white dark:bg-slate-800 border border-teal-100 dark:border-slate-700 pl-1 pr-3 py-1 min-h-[44px]" aria-label={t('nav_switchProfile')} title={t('nav_switchProfile')}>
+            <button onClick={() => { setActiveProfile(null); nav('/'); }} className="flex items-center gap-2 rounded-full bg-white dark:bg-slate-800 border border-teal-100 dark:border-slate-700 pl-1 pr-1 min-[400px]:pr-3 py-1 min-h-[44px]" aria-label={t('nav_switchProfile')} title={t('nav_switchProfile')}>
               <span className="text-2xl" aria-hidden>{profile.avatar}</span>
-              <span className="font-bold text-ink-900 dark:text-white max-w-[9rem] truncate">{profile.name}</span>
+              <span className="hidden min-[400px]:block font-bold text-ink-900 dark:text-white max-w-[6rem] sm:max-w-[9rem] truncate">{profile.name}</span>
             </button>
           )}
           <div className="flex-1" />
           <SyncPill />
           <label className="sr-only" htmlFor="lang">{t('settings_language')}</label>
-          <select id="lang" value={settings.language} onChange={(e) => updateSettings({ language: e.target.value as typeof settings.language })} className="rounded-full border-2 border-teal-200 bg-white dark:bg-slate-800 dark:border-slate-600 dark:text-white px-3 py-2 font-bold min-h-[44px]">
+          <select id="lang" value={settings.language} onChange={(e) => updateSettings({ language: e.target.value as typeof settings.language })} className="rounded-full border-2 border-teal-200 bg-white dark:bg-slate-800 dark:border-slate-600 dark:text-white px-1.5 sm:px-3 py-2 text-sm sm:text-base font-bold min-h-[44px] max-w-[6rem] sm:max-w-none">
             {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.native}</option>)}
           </select>
           {settings.voiceNavigation && <VoiceNav />}

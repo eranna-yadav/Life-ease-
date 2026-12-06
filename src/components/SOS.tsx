@@ -17,7 +17,7 @@ export function SOSButton({ className, compact }: { className?: string; compact?
   return (
     <button
       onClick={() => openSOS()}
-      className={cx('inline-flex items-center gap-2 rounded-full bg-red-600 text-white font-extrabold shadow-lg hover:bg-red-700 focus-visible:ring-4 focus-visible:ring-red-300 animate-pulseRing', compact ? 'px-4 py-2 min-h-[44px]' : 'px-6 py-3 text-lg min-h-[56px]', className)}
+      className={cx('inline-flex items-center gap-2 rounded-full bg-red-600 text-white font-extrabold shadow-lg hover:bg-red-700 focus-visible:ring-4 focus-visible:ring-red-300 animate-pulseRing', compact ? 'px-3 sm:px-4 py-2 min-h-[44px]' : 'px-6 py-3 text-lg min-h-[56px]', className)}
       aria-label={t('sos_button')}
     >
       <Siren aria-hidden /> {compact ? 'SOS' : t('sos_button')}
