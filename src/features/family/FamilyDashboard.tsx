@@ -12,6 +12,7 @@ import { todayKey, formatTime, cx } from '../../lib/util';
 import { useAuth } from '../../lib/auth';
 import { createFamilyGroup, requestJoin, approveMember, watchFamilyGroups, remoteLinkId } from '../../lib/sync';
 import { toast } from '../../components/Toast';
+import { sameHousehold, isDemoProfile } from '../../store/seed';
 
 const PERMS: SharePermission[] = ['progress', 'mood', 'reminders', 'appointments', 'notes', 'food', 'sos', 'manage_reminders'];
 
@@ -28,19 +29,21 @@ export default function FamilyDashboard() {
   const [adding, setAdding] = useState(false);
   const [permFor, setPermFor] = useState<Profile | null>(null);
   const [remindFor, setRemindFor] = useState<Profile | null>(null);
-  const others = profiles.filter((p) => p.id !== me.id);
+  const inDemo = isDemoProfile(me.id);
+  const others = profiles.filter((p) => p.id !== me.id && sameHousehold(p.id, me.id));
   // Remote profiles that other accounts have shared with me (via approved cloud links).
   const remoteShared = links.filter((l) => l._ownerUid && l.remoteUid);
 
   return (
     <div>
-      <PageHeader icon="🤝" title={t('family_title')} subtitle={t('family_consentNote')} actions={<Button onClick={() => setAdding(true)}><UserPlus size={18} /> {t('profile_new')}</Button>} />
+      <PageHeader icon="🤝" title={t('family_title')} subtitle={t('family_consentNote')} actions={inDemo ? undefined : <Button onClick={() => setAdding(true)}><UserPlus size={18} /> {t('profile_new')}</Button>} />
+      {inDemo && <Notice tone="info">✨ This is the demo family. It only shows Priya, Aarav and Lakshmi Ajji. Your own profiles are kept separate – create them from the front page.</Notice>}
 
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
         {others.map((p) => <MemberCard key={p.id} owner={p} viewer={me} onPerms={() => setPermFor(p)} onRemind={() => setRemindFor(p)} />)}
         {remoteShared.map((l) => <RemoteMemberCard key={l.id} link={l} />)}
         {others.length === 0 && remoteShared.length === 0 && (
-          <Card className="md:col-span-2"><p>{t('nothingYet')}</p><Button className="mt-3" onClick={() => setAdding(true)}><Plus size={18} /> {t('profile_new')}</Button></Card>
+          <Card className="md:col-span-2"><p>{t('nothingYet')}</p>{!inDemo && <Button className="mt-3" onClick={() => setAdding(true)}><Plus size={18} /> {t('profile_new')}</Button>}</Card>
         )}
       </div>
 
@@ -193,7 +196,7 @@ function RemoteFamily() {
   const { t } = useT();
   const { user, configured } = useAuth();
   const me = useActiveProfile()!;
-  const profiles = useAppState((s) => s.profiles);
+  const profiles = useAppState((s) => s.profiles.filter((p) => !isDemoProfile(p.id)));
   const [groups, setGroups] = useState<FamilyGroup[]>([]);
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);

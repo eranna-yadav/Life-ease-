@@ -6,6 +6,8 @@ import { suggestWeek } from '../data/foods';
 /** Profile ids used only by the demo family (created when "Try the demo family" is clicked). */
 export const DEMO_PROFILE_IDS = ['p_priya', 'p_aarav', 'p_ajji'] as const;
 export const isDemoProfile = (id: string) => (DEMO_PROFILE_IDS as readonly string[]).includes(id);
+/** The demo family is its own household: demo profiles only see each other, and your own profiles never see the demo ones. */
+export const sameHousehold = (a: string, b: string) => isDemoProfile(a) === isDemoProfile(b);
 
 /** Removes the demo family and all of its sample data. The user's own profiles are untouched. */
 export function removeDemoFamily() {

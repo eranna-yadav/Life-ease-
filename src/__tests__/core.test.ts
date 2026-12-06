@@ -153,3 +153,13 @@ describe('profile special title', () => {
     expect(profileTitle({ ...kid, titleIndex: n }, 'en')?.text).toBe('Space Buddy');
   });
 });
+
+describe('demo household separation', () => {
+  it('keeps demo profiles and your own profiles apart', async () => {
+    const { sameHousehold } = await import('../store/seed');
+    const mine = saveProfile({ name: 'Meera', mode: 'kids', avatar: '🐯', ageGroup: 'child', language: 'en' });
+    expect(sameHousehold(fam.ajji.id, fam.priya.id)).toBe(true);
+    expect(sameHousehold(fam.ajji.id, mine.id)).toBe(false);
+    expect(sameHousehold(mine.id, 'p_other_own')).toBe(true);
+  });
+});

@@ -3,7 +3,7 @@ import { Button, Field, Input, Select } from '../components/ui';
 import { useT, LANGUAGES } from '../i18n';
 import { saveProfile, useAppState } from '../store/store';
 import type { Lang, Mode, Profile } from '../store/types';
-import { starterFor } from '../store/seed';
+import { starterFor, sameHousehold } from '../store/seed';
 import { toast } from '../components/Toast';
 import { cx } from '../lib/util';
 
@@ -15,7 +15,9 @@ const AVATARS: Record<Mode, string[]> = {
 
 export function ProfileForm({ initialMode = 'kids', onDone, existing }: { initialMode?: Mode; onDone: (p: Profile) => void; existing?: Profile }) {
   const { t, lang } = useT();
-  const caregivers = useAppState((s) => s.profiles.filter((p) => p.mode === 'caregiver'));
+  // Guardians come from the same household: demo kids pick demo caregivers, your own kids pick your own caregivers.
+  const household = existing?.id || '';
+  const caregivers = useAppState((s) => s.profiles.filter((p) => p.mode === 'caregiver' && sameHousehold(p.id, household)));
   const [name, setName] = useState(existing?.name || '');
   const [mode, setMode] = useState<Mode>(existing?.mode || initialMode);
   const [avatar, setAvatar] = useState(existing?.avatar || AVATARS[initialMode][0]);

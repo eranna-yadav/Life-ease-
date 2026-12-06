@@ -25,7 +25,8 @@ export default function Landing() {
   const [creating, setCreating] = useState<Mode | null>(null);
   const [toDelete, setToDelete] = useState<Profile | null>(null);
   const [removeDemo, setRemoveDemo] = useState(false);
-  const hasDemo = profiles.some((p) => isDemoProfile(p.id));
+  const demoProfiles = profiles.filter((p) => isDemoProfile(p.id));
+  const ownProfiles = profiles.filter((p) => !isDemoProfile(p.id));
 
   const enter = (p: Profile) => { setActiveProfile(p.id); nav('/dashboard'); };
   const pickMode = (m: Mode) => {
@@ -68,27 +69,25 @@ export default function Landing() {
           <HeroArt />
         </section>
 
-        {profiles.length > 0 && (
+        {ownProfiles.length > 0 && (
           <section className="mb-10" aria-labelledby="yp">
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <h2 id="yp" className="font-display text-2xl font-extrabold">{t('landing_yourProfiles')}</h2>
-              {hasDemo && (
-                <Button variant="secondary" onClick={() => setRemoveDemo(true)}><Trash2 size={18} aria-hidden /> Remove demo family</Button>
-              )}
-            </div>
+            <h2 id="yp" className="font-display text-2xl font-extrabold mb-4">{t('landing_yourProfiles')}</h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-              {profiles.map((p) => (
-                <div key={p.id} className="relative group">
-                  <button onClick={() => enter(p)} className="w-full rounded-3xl bg-white dark:bg-slate-800 border-2 border-teal-100 dark:border-slate-700 p-5 text-center hover:border-teal-400 hover:-translate-y-0.5 transition shadow-soft focus-visible:ring-4 focus-visible:ring-teal-300">
-                    {isDemoProfile(p.id) && <span className="absolute top-2 left-2 rounded-full bg-amber-100 text-amber-900 dark:bg-amber-900/50 dark:text-amber-100 px-2 py-0.5 text-xs font-bold">Demo</span>}
-                    <span className="block text-5xl mb-2" aria-hidden>{p.avatar}</span>
-                    <span className="block font-extrabold text-lg">{p.name}</span>
-                    <span className="block text-sm text-ink-500 dark:text-slate-400">{t(p.mode === 'kids' ? 'nav_kids' : p.mode === 'elderly' ? 'nav_elderly' : 'nav_family')}</span>
-                  </button>
-                  <button onClick={() => setToDelete(p)} aria-label={`${t('delete')} ${p.name}`} className="absolute top-2 right-2 rounded-full p-2 text-ink-500 opacity-60 hover:opacity-100 hover:bg-red-50 hover:text-red-600"><Trash2 size={16} /></button>
-                </div>
-              ))}
+              {ownProfiles.map((p) => <ProfileTile key={p.id} p={p} onOpen={() => enter(p)} onDelete={() => setToDelete(p)} />)}
               <button onClick={() => setCreating('kids')} className="rounded-3xl border-2 border-dashed border-teal-300 p-5 text-center font-bold text-teal-700 dark:text-teal-200 hover:bg-teal-50 dark:hover:bg-slate-800 min-h-[150px]">+ {t('profile_new')}</button>
+            </div>
+          </section>
+        )}
+
+        {demoProfiles.length > 0 && (
+          <section className="mb-10 rounded-4xl border-2 border-dashed border-amber-300 bg-amber-50/60 dark:bg-amber-900/10 p-4 sm:p-5" aria-labelledby="demo-fam">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-1">
+              <h2 id="demo-fam" className="font-display text-2xl font-extrabold">✨ Demo family</h2>
+              <Button variant="secondary" onClick={() => setRemoveDemo(true)}><Trash2 size={18} aria-hidden /> Remove demo family</Button>
+            </div>
+            <p className="text-sm text-ink-500 dark:text-slate-400 mb-4">Sample profiles for trying the app. They are kept separate from your own profiles.</p>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+              {demoProfiles.map((p) => <ProfileTile key={p.id} p={p} onOpen={() => enter(p)} onDelete={() => setToDelete(p)} />)}
             </div>
           </section>
         )}
@@ -145,6 +144,21 @@ function HeroArt() {
       </div>
       <span className="absolute -top-2 right-6 text-6xl animate-floaty">⭐</span>
       <span className="absolute bottom-2 -left-2 text-5xl animate-floaty" style={{ animationDelay: '1s' }}>🏠</span>
+    </div>
+  );
+}
+
+function ProfileTile({ p, onOpen, onDelete }: { p: Profile; onOpen: () => void; onDelete: () => void }) {
+  const { t } = useT();
+  return (
+    <div className="relative group">
+      <button onClick={onOpen} className="w-full rounded-3xl bg-white dark:bg-slate-800 border-2 border-teal-100 dark:border-slate-700 p-5 text-center hover:border-teal-400 hover:-translate-y-0.5 transition shadow-soft focus-visible:ring-4 focus-visible:ring-teal-300">
+        {isDemoProfile(p.id) && <span className="absolute top-2 left-2 rounded-full bg-amber-100 text-amber-900 dark:bg-amber-900/50 dark:text-amber-100 px-2 py-0.5 text-xs font-bold">Demo</span>}
+        <span className="block text-5xl mb-2" aria-hidden>{p.avatar}</span>
+        <span className="block font-extrabold text-lg">{p.name}</span>
+        <span className="block text-sm text-ink-500 dark:text-slate-400">{t(p.mode === 'kids' ? 'nav_kids' : p.mode === 'elderly' ? 'nav_elderly' : 'nav_family')}</span>
+      </button>
+      <button onClick={onDelete} aria-label={`${t('delete')} ${p.name}`} className="absolute top-2 right-2 rounded-full p-2 text-ink-500 opacity-60 hover:opacity-100 hover:bg-red-50 hover:text-red-600"><Trash2 size={16} /></button>
     </div>
   );
 }
