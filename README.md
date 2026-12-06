@@ -44,7 +44,7 @@ For Play Store release, create a signing key and run `./gradlew bundleRelease`.
 Notes for the Android build:
 - Everything is bundled on the device, so the app works offline without a service worker.
 - Calls open the phone dialler (`tel:`) after confirmation.
-- Voice input in the APK uses the phone's own speech recogniser through `@capacitor-community/speech-recognition` (asks for microphone permission on first use). It needs a speech service on the phone (e.g. Google app / Speech Services); Kannada and Hindi work if that service has those languages. Browsers keep using the Web Speech API.
+- Voice input in the APK uses the phone's own speech recogniser through `@capacitor-community/speech-recognition` (asks for microphone permission on first use). It needs a speech service on the phone (e.g. Google app / Speech Services); Kannada and Hindi work if that service has those languages. Read-aloud in the APK uses the phone's text-to-speech engine through `@capacitor-community/text-to-speech`; for Kannada/Hindi the phone needs those TTS voices installed (Settings → Text-to-speech). Browsers keep using the Web Speech API for both.
 - Firebase/OpenAI features need the same `.env` setup as the web build (rebuild the APK after adding it).
 
 ## Connect Firebase + OpenAI (full cloud mode)

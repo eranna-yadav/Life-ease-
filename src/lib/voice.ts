@@ -1,8 +1,10 @@
 /* Speech input and text-to-speech.
- * In the Android app (Capacitor) speech input uses the phone's native recogniser via
- * @capacitor-community/speech-recognition; in browsers it uses the Web Speech API. */
+ * In the Android app (Capacitor) these use the phone's native recogniser and TTS engine via
+ * @capacitor-community/speech-recognition and @capacitor-community/text-to-speech;
+ * in browsers they use the Web Speech API. */
 import { Capacitor } from '@capacitor/core';
 import { SpeechRecognition as NativeSR } from '@capacitor-community/speech-recognition';
+import { TextToSpeech as NativeTTS } from '@capacitor-community/text-to-speech';
 
 const isNative = () => typeof window !== 'undefined' && Capacitor.isNativePlatform();
 type SR = {
@@ -19,7 +21,7 @@ const getSR = (): (new () => SR) | null => {
 
 /** Native: the plugin is bundled, real availability is checked when listening starts. */
 export const speechInputSupported = () => typeof window !== 'undefined' && (isNative() || !!getSR());
-export const ttsSupported = () => typeof window !== 'undefined' && 'speechSynthesis' in window;
+export const ttsSupported = () => typeof window !== 'undefined' && (isNative() || 'speechSynthesis' in window);
 
 function listenNative(lang: string, onText: (t: string, final: boolean) => void, onEnd: (err?: string) => void) {
   let last = '';
@@ -93,10 +95,18 @@ export function listen(lang: string, onText: (t: string, final: boolean) => void
   return () => rec.stop();
 }
 
+const clean = (text: string) => text.replace(/[*_#`]/g, '');
+
 export function speak(text: string, lang: string, rate = 0.95) {
   if (!ttsSupported()) return false;
+  if (isNative()) {
+    // Flush queue strategy (the default) replaces anything already being spoken.
+    // If the phone's TTS engine lacks this language the call fails; we stay silent rather than misread it.
+    NativeTTS.speak({ text: clean(text), lang, rate }).catch(() => {});
+    return true;
+  }
   window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text.replace(/[*_#`]/g, ''));
+  const u = new SpeechSynthesisUtterance(clean(text));
   u.lang = lang;
   u.rate = rate;
   const voices = window.speechSynthesis.getVoices();
@@ -105,4 +115,7 @@ export function speak(text: string, lang: string, rate = 0.95) {
   window.speechSynthesis.speak(u);
   return true;
 }
-export const stopSpeaking = () => ttsSupported() && window.speechSynthesis.cancel();
+export function stopSpeaking() {
+  if (isNative()) { NativeTTS.stop().catch(() => {}); return; }
+  if (ttsSupported()) window.speechSynthesis.cancel();
+}

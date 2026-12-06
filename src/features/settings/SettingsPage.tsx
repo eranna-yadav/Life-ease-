@@ -40,7 +40,7 @@ export default function SettingsPage() {
         <Toggle label={t('settings_highContrast')} checked={s.highContrast} onChange={(v) => updateSettings({ highContrast: v })} />
         <Toggle label={t('settings_reducedMotion')} checked={s.reducedMotion} onChange={(v) => updateSettings({ reducedMotion: v })} />
         <Toggle label={t('settings_largeTargets')} checked={s.largeTargets} onChange={(v) => updateSettings({ largeTargets: v })} />
-        <Toggle label={t('settings_voiceGuidance')} description={ttsSupported() ? undefined : 'Text-to-speech not supported in this browser.'} checked={s.voiceGuidance} onChange={(v) => updateSettings({ voiceGuidance: v })} />
+        <Toggle label={t('settings_voiceGuidance')} description={ttsSupported() ? undefined : 'Text-to-speech is not available on this device or browser.'} checked={s.voiceGuidance} onChange={(v) => updateSettings({ voiceGuidance: v })} />
         <Toggle label={t('settings_voiceNav')} description={speechInputSupported() ? t('voice_navHint') : t('voice_unsupported')} checked={s.voiceNavigation} onChange={(v) => updateSettings({ voiceNavigation: v })} />
       </Card>
 
