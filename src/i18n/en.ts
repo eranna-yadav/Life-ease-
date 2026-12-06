@@ -117,6 +117,11 @@ const en = {
   voice_navHint: 'Say a page name, like “reminders”, “mood” or “help”.',
   // encouragement
   enc_1: 'Great job! Keep going!', enc_2: 'You are doing wonderfully.', enc_3: 'One more step done!',
+  // medicine photo card
+  med_photo: 'Medicine photo', med_photo_take: 'Take photo', med_photo_choose: 'Choose from gallery', med_photo_remove: 'Remove photo',
+  med_photo_hint: 'Add a photo of the strip, box or tablet so it is easy to recognise. Up to 2 photos.',
+  med_photo_check: 'The photo only helps you recognise your medicine. Always check the name on the strip. LIFE-EASE does not identify medicines from photos.',
+  med_photo_strip: 'Strip / box', med_photo_tablet: 'Tablet', med_photo_view: 'Show larger photo', med_photo_error: 'Could not read this photo. Please try another one.',
 };
 export default en;
 export type Dict = typeof en;

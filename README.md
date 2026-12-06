@@ -88,6 +88,10 @@ Local emulators: `firebase emulators:start` and set `VITE_USE_FIREBASE_EMULATORS
 10. **Family Care Circle** – consent records (`family_links`), guardian consent for children, revocable sharing, remote invite → approve flow.
 11. **Smart Indian Food Planner** – breakfast/lunch/snack/dinner week plan with 23 regional dishes, veg/egg preferences, allergens, dislikes, water goal, balance tips — general guidance, not medical diets.
 
+## Medicine photo card
+
+Medicine reminders can hold up to 2 photos (strip/box and tablet), taken with the camera or chosen from the gallery. Photos are shrunk on the device (~5–50 KB each), saved with the reminder (so they work offline and sync to caregivers who have the *reminders* permission), and shown in the reminder list, the elderly "Medicines today" card and the reminder pop-up. They are for recognition only: LIFE-EASE never tries to identify a medicine from a photo, and photos are not sent to the AI.
+
 ## Safety & privacy design
 
 - No secret monitoring: every share is an explicit, revocable `family_links` grant; Firestore rules only let members read documents whose `sharedWith` was derived from those grants.

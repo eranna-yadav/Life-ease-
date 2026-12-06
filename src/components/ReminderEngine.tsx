@@ -96,7 +96,13 @@ export function ReminderEngine() {
         <BellRing className="mx-auto text-teal-600 animate-floaty" size={56} aria-hidden />
         {cur.kind === 'reminder' && (
           <>
-            <p className="text-6xl my-3" aria-hidden>{kindEmoji[cur.r.kind]}</p>
+            {cur.r.kind === 'medicine' && cur.r.photos?.length ? (
+              <div className="my-3 flex justify-center gap-3">
+                {cur.r.photos.map((src, i) => <img key={i} src={src} alt={`${cur.r.title} – ${i === 0 ? t('med_photo_strip') : t('med_photo_tablet')}`} className="h-36 w-36 rounded-3xl object-cover border-4 border-teal-200" />)}
+              </div>
+            ) : (
+              <p className="text-6xl my-3" aria-hidden>{kindEmoji[cur.r.kind]}</p>
+            )}
             <p className="text-sm font-bold text-ink-500">{cur.profileName} · {formatTime(cur.r.time)}</p>
             <p className="font-display text-3xl font-extrabold my-2">{cur.r.title}</p>
             {cur.r.dose && <p className="text-xl">{cur.r.dose}</p>}

@@ -63,6 +63,9 @@ export interface Reminder extends Base {
   dose?: string;
   /** Medicine only: who verified this schedule. */
   verifiedBy?: string;
+  /** Medicine only: up to 2 small photos (JPEG data URLs) taken by the user so they can recognise the strip/tablet.
+   *  Shown for recognition only; never analysed to identify a medicine. */
+  photos?: string[];
   enabled: boolean;
   createdBy: string;
 }

@@ -2,7 +2,7 @@ import { useEffect, type ReactNode } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useActiveProfile, useSettings } from './store/store';
 import { Layout } from './components/Layout';
-import { ToastHost } from './components/Toast';
+import { ToastHost, toast } from './components/Toast';
 import { SOSHost } from './components/SOS';
 import { ReminderEngine } from './components/ReminderEngine';
 import { NativeBackHandler } from './components/BackButton';
@@ -54,6 +54,16 @@ export default function App() {
   useApplyAccessibility();
   const loc = useLocation();
   useEffect(() => { window.scrollTo(0, 0); }, [loc.pathname]);
+  useEffect(() => {
+    let last = 0;
+    const onFail = () => {
+      if (Date.now() - last < 10000) return;
+      last = Date.now();
+      toast.error('This device is out of storage space, so the last change could not be saved. Try removing some photos or voice notes.');
+    };
+    window.addEventListener('life-ease-save-failed', onFail);
+    return () => window.removeEventListener('life-ease-save-failed', onFail);
+  }, []);
   const page = (el: ReactNode) => <RequireProfile>{el}</RequireProfile>;
   return (
     <>

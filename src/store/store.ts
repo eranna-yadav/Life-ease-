@@ -60,6 +60,7 @@ function flush() {
     localStorage.setItem(KEY, JSON.stringify(state));
   } catch (e) {
     console.warn('LIFE-EASE: could not save to device storage', e);
+    if (typeof window !== 'undefined') window.dispatchEvent(new Event('life-ease-save-failed'));
   }
 }
 function persist() {

@@ -10,6 +10,7 @@ import { registerPush } from '../../lib/messaging';
 import { currentUser } from '../../lib/auth';
 import { toast } from '../../components/Toast';
 import { MicButton } from '../../components/Voice';
+import { MedPhotoPicker, MedPhotoThumb } from '../../components/MedicinePhoto';
 
 const KINDS: ReminderKind[] = ['medicine', 'water', 'meal', 'wake', 'hygiene', 'school', 'bedtime', 'custom'];
 const EMOJI: Record<ReminderKind, string> = { medicine: '💊', water: '💧', meal: '🍽️', wake: '⏰', hygiene: '🪥', school: '🎒', bedtime: '🌙', custom: '🔔' };
@@ -24,13 +25,14 @@ export function ReminderForm({ profileId, createdBy, existing, onDone, ownerUid 
   const [dose, setDose] = useState(existing?.dose || '');
   const [verifiedBy, setVerifiedBy] = useState(existing?.verifiedBy || '');
   const [notes, setNotes] = useState(existing?.notes || '');
+  const [photos, setPhotos] = useState<string[]>(existing?.photos || []);
   const [err, setErr] = useState('');
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!title.trim()) return setErr(t('required'));
     if (!days.length) return setErr(t('reminder_days'));
     if (kind === 'medicine' && !verifiedBy.trim()) return setErr(t('reminder_verifiedBy'));
-    upsert('reminders', { id: existing?.id, profileId, kind, title: title.trim(), time, days, dose: kind === 'medicine' ? dose.trim() : undefined, verifiedBy: kind === 'medicine' ? verifiedBy.trim() : undefined, notes, enabled: existing?.enabled ?? true, createdBy, ...(ownerUid ? { _ownerUid: ownerUid } : {}) });
+    upsert('reminders', { id: existing?.id, profileId, kind, title: title.trim(), time, days, dose: kind === 'medicine' ? dose.trim() : undefined, verifiedBy: kind === 'medicine' ? verifiedBy.trim() : undefined, photos: kind === 'medicine' && photos.length ? photos : undefined, notes, enabled: existing?.enabled ?? true, createdBy, ...(ownerUid ? { _ownerUid: ownerUid } : {}) });
     toast.success(t('saved'));
     onDone();
   };
@@ -63,6 +65,7 @@ export function ReminderForm({ profileId, createdBy, existing, onDone, ownerUid 
           <Notice tone="safety">{t('elderly_medDisclaimer')}</Notice>
           <Field label={t('reminder_dose')} hint="Copy exactly from the prescription. LIFE-EASE never calculates or suggests doses."><Input value={dose} onChange={(e) => setDose(e.target.value)} /></Field>
           <Field label={t('reminder_verifiedBy')}><Input value={verifiedBy} onChange={(e) => { setVerifiedBy(e.target.value); setErr(''); }} placeholder="e.g. your doctor / caregiver (caregiver)" /></Field>
+          <MedPhotoPicker value={photos} onChange={setPhotos} />
         </>
       )}
       <Field label={`${t('notes')} (${t('optional')})`}><Input value={notes} onChange={(e) => setNotes(e.target.value)} /></Field>
@@ -106,10 +109,10 @@ export default function Reminders() {
         ))}
       </div>
       {list.length === 0 ? <EmptyState emoji="🔔" text={t('nothingYet')} action={<Button onClick={() => setEditing('new')}>{t('reminder_new')}</Button>} /> : (
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {list.map((r) => (
-            <Card key={r.id} as="article" className={cx('flex gap-4 items-start', !r.enabled && 'opacity-60')}>
-              <span className="text-4xl" aria-hidden>{EMOJI[r.kind]}</span>
+            <Card key={r.id} as="article" className={cx('flex flex-wrap min-[360px]:flex-nowrap gap-4 items-start', !r.enabled && 'opacity-60')}>
+              <MedPhotoThumb photos={r.kind === 'medicine' ? r.photos : undefined} title={r.title} detail={r.dose} size={72} fallback={EMOJI[r.kind]} />
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-bold text-teal-700 dark:text-teal-300">{formatTime(r.time)} · {r.days.length === 7 ? 'Every day' : r.days.map((d) => ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d]).join(', ')}</p>
                 <p className="text-lg font-extrabold">{r.title}</p>

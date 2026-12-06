@@ -15,6 +15,7 @@ import { greetingKey } from '../kids/KidsDashboard';
 import { toast } from '../../components/Toast';
 import { speak } from '../../lib/voice';
 import type { MealSlot } from '../../store/types';
+import { MedPhotoThumb } from '../../components/MedicinePhoto';
 
 export default function ElderlyDashboard() {
   const { t, lang, p } = useT();
@@ -74,7 +75,7 @@ export default function ElderlyDashboard() {
         </div>
       </section>
 
-      <div className="grid lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
           <h2 className="font-display text-2xl font-extrabold mb-4 flex items-center gap-2"><Pill className="text-teal-600" /> {t('elderly_medicines')}</h2>
           {meds.length === 0 && <p className="text-ink-500">{t('nothingYet')} <Link className="underline font-bold text-teal-700" to="/reminders">{t('reminder_new')}</Link></p>}
@@ -84,7 +85,7 @@ export default function ElderlyDashboard() {
               const taken = takenSet.has(ref);
               return (
                 <li key={m.id} className={cx('rounded-3xl border-2 p-4 flex flex-wrap items-center gap-4', taken ? 'border-mint-300 bg-mint-50 dark:bg-teal-900/30' : 'border-teal-100 bg-white dark:bg-slate-800 dark:border-slate-600')}>
-                  <span className="text-4xl" aria-hidden>💊</span>
+                  <MedPhotoThumb photos={m.photos} title={m.title} detail={[formatTime(m.time), m.dose].filter(Boolean).join(' · ')} size={84} />
                   <div className="flex-1 min-w-[160px]">
                     <p className="text-xl font-extrabold">{formatTime(m.time)} · {m.title}</p>
                     {m.dose && <p className="text-ink-700 dark:text-slate-300">{m.dose}</p>}
@@ -128,7 +129,7 @@ export default function ElderlyDashboard() {
         ))}
       </div>
 
-      <div className="grid lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
           <h2 className="font-display text-2xl font-extrabold mb-3">🍽️ {t('elderly_meals')}</h2>
           <ul className="space-y-2">
