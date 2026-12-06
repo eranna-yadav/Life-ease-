@@ -90,7 +90,15 @@ function PrefForm({ pref, onSave }: { pref: FoodPreference; onSave: (p: Partial<
       </fieldset>
       <Field label="Dislikes (comma separated)"><Input value={f.dislikes} onChange={(e) => setF({ ...f, dislikes: e.target.value })} /></Field>
       <Field label={t('food_region')}><Select label={t('food_region')} value={f.region} onChange={(v) => setF({ ...f, region: v as typeof f.region })} options={(['any', 'south', 'north', 'east', 'west'] as const).map((r) => ({ value: r, label: t(`region_${r}`) }))} /></Field>
-      <Field label="Water goal (glasses/day)"><Input type="number" min={1} max={15} value={f.waterGoal} onChange={(e) => setF({ ...f, waterGoal: Number(e.target.value) || 8 })} /></Field>
+      <fieldset>
+        <legend className="font-bold mb-2">Water goal (glasses/day)</legend>
+        <div className="flex items-center gap-3">
+          <button type="button" aria-label="Fewer glasses" disabled={f.waterGoal <= 1} onClick={() => setF({ ...f, waterGoal: Math.max(1, f.waterGoal - 1) })} className="grid h-12 w-12 place-items-center rounded-full border-2 border-teal-300 bg-white dark:bg-slate-800 text-2xl font-extrabold text-teal-800 dark:text-teal-100 disabled:opacity-40 focus-visible:ring-4 focus-visible:ring-teal-300">−</button>
+          <output aria-live="polite" className="min-w-[5.5rem] text-center text-2xl font-extrabold">{f.waterGoal} 💧</output>
+          <button type="button" aria-label="More glasses" disabled={f.waterGoal >= 15} onClick={() => setF({ ...f, waterGoal: Math.min(15, f.waterGoal + 1) })} className="grid h-12 w-12 place-items-center rounded-full border-2 border-teal-300 bg-white dark:bg-slate-800 text-2xl font-extrabold text-teal-800 dark:text-teal-100 disabled:opacity-40 focus-visible:ring-4 focus-visible:ring-teal-300">+</button>
+        </div>
+        <p className="text-sm text-ink-500 dark:text-slate-400 mt-1">Choose 1–15. Follow your doctor's advice if you have been told to limit fluids.</p>
+      </fieldset>
       <Button className="w-full" onClick={() => onSave({ ...f, dislikes: f.dislikes.split(',').map((x) => x.trim()).filter(Boolean) })}>{t('save')}</Button>
     </div>
   );
