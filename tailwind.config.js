@@ -23,9 +23,12 @@ export default {
       keyframes: {
         floaty: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-6px)' } },
         pop: { '0%': { transform: 'scale(.9)', opacity: 0 }, '100%': { transform: 'scale(1)', opacity: 1 } },
+        splashIcon: { '0%': { transform: 'scale(.6) rotate(-8deg)', opacity: 0 }, '70%': { transform: 'scale(1.06) rotate(2deg)', opacity: 1 }, '100%': { transform: 'scale(1) rotate(0)', opacity: 1 } },
+        splashUp: { '0%': { transform: 'translateY(16px)', opacity: 0 }, '100%': { transform: 'translateY(0)', opacity: 1 } },
+        splashDot: { '0%,100%': { transform: 'translateY(0)', opacity: '.5' }, '50%': { transform: 'translateY(-8px)', opacity: '1' } },
         pulseRing: { '0%': { boxShadow: '0 0 0 0 rgba(220,38,38,.55)' }, '100%': { boxShadow: '0 0 0 22px rgba(220,38,38,0)' } },
       },
-      animation: { floaty: 'floaty 4s ease-in-out infinite', pop: 'pop .25s ease-out', pulseRing: 'pulseRing 1.8s infinite' },
+      animation: { floaty: 'floaty 4s ease-in-out infinite', pop: 'pop .25s ease-out', pulseRing: 'pulseRing 1.8s infinite', splashIcon: 'splashIcon .7s ease-out both', splashUp: 'splashUp .5s ease-out both', splashDot: 'splashDot .9s ease-in-out infinite' },
     },
   },
   plugins: [],

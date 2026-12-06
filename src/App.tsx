@@ -7,6 +7,7 @@ import { SOSHost } from './components/SOS';
 import { ReminderEngine } from './components/ReminderEngine';
 import { NativeBackHandler } from './components/BackButton';
 import { BrightnessController } from './components/Brightness';
+import { Splash } from './components/Splash';
 import Landing from './features/Landing';
 import Dashboard from './features/Dashboard';
 import KidsDashboard from './features/kids/KidsDashboard';
@@ -101,6 +102,7 @@ export default function App() {
       <SOSHost />
       <ReminderEngine />
       <ToastHost />
+      <Splash />
     </>
   );
 }
