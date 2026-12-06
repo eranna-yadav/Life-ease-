@@ -1,7 +1,22 @@
-import { store, emptyCollections } from './store';
+import { store, emptyCollections, remove, deleteProfile } from './store';
 import type { AppState, Profile } from './types';
 import { uid, todayKey, daysAgoKey } from '../lib/util';
 import { suggestWeek } from '../data/foods';
+
+/** Profile ids used only by the demo family (created when "Try the demo family" is clicked). */
+export const DEMO_PROFILE_IDS = ['p_priya', 'p_aarav', 'p_ajji'] as const;
+export const isDemoProfile = (id: string) => (DEMO_PROFILE_IDS as readonly string[]).includes(id);
+
+/** Removes the demo family and all of its sample data. The user's own profiles are untouched. */
+export function removeDemoFamily() {
+  const s = store.get();
+  for (const k of Object.keys(emptyCollections()) as (keyof ReturnType<typeof emptyCollections>)[]) {
+    for (const item of s[k] as { id: string; profileId: string; deleted?: boolean }[]) {
+      if (isDemoProfile(item.profileId) && !item.deleted) remove(k, item.id);
+    }
+  }
+  DEMO_PROFILE_IDS.forEach((id) => deleteProfile(id));
+}
 
 /** Loads a demo family so judges can explore every feature immediately. */
 export function loadDemoFamily() {

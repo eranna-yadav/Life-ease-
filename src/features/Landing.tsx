@@ -3,7 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { Sparkles, ShieldCheck, Languages, WifiOff, HeartHandshake, Network, Trash2 } from 'lucide-react';
 import { useT, LANGUAGES } from '../i18n';
 import { useAppState, setActiveProfile, updateSettings, useSettings, deleteProfile } from '../store/store';
-import { loadDemoFamily } from '../store/seed';
+import { loadDemoFamily, removeDemoFamily, isDemoProfile } from '../store/seed';
 import { Button, Modal, ConfirmDialog } from '../components/ui';
 import { ProfileForm } from './ProfileForm';
 import type { Mode, Profile } from '../store/types';
@@ -24,10 +24,12 @@ export default function Landing() {
   const settings = useSettings();
   const [creating, setCreating] = useState<Mode | null>(null);
   const [toDelete, setToDelete] = useState<Profile | null>(null);
+  const [removeDemo, setRemoveDemo] = useState(false);
+  const hasDemo = profiles.some((p) => isDemoProfile(p.id));
 
   const enter = (p: Profile) => { setActiveProfile(p.id); nav('/dashboard'); };
   const pickMode = (m: Mode) => {
-    const existing = profiles.find((p) => p.mode === m);
+    const existing = profiles.find((p) => p.mode === m && !isDemoProfile(p.id));
     if (existing) enter(existing); else setCreating(m);
   };
 
@@ -68,11 +70,17 @@ export default function Landing() {
 
         {profiles.length > 0 && (
           <section className="mb-10" aria-labelledby="yp">
-            <h2 id="yp" className="font-display text-2xl font-extrabold mb-4">{t('landing_yourProfiles')}</h2>
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <h2 id="yp" className="font-display text-2xl font-extrabold">{t('landing_yourProfiles')}</h2>
+              {hasDemo && (
+                <Button variant="secondary" onClick={() => setRemoveDemo(true)}><Trash2 size={18} aria-hidden /> Remove demo family</Button>
+              )}
+            </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
               {profiles.map((p) => (
                 <div key={p.id} className="relative group">
                   <button onClick={() => enter(p)} className="w-full rounded-3xl bg-white dark:bg-slate-800 border-2 border-teal-100 dark:border-slate-700 p-5 text-center hover:border-teal-400 hover:-translate-y-0.5 transition shadow-soft focus-visible:ring-4 focus-visible:ring-teal-300">
+                    {isDemoProfile(p.id) && <span className="absolute top-2 left-2 rounded-full bg-amber-100 text-amber-900 dark:bg-amber-900/50 dark:text-amber-100 px-2 py-0.5 text-xs font-bold">Demo</span>}
                     <span className="block text-5xl mb-2" aria-hidden>{p.avatar}</span>
                     <span className="block font-extrabold text-lg">{p.name}</span>
                     <span className="block text-sm text-ink-500 dark:text-slate-400">{t(p.mode === 'kids' ? 'nav_kids' : p.mode === 'elderly' ? 'nav_elderly' : 'nav_family')}</span>
@@ -119,6 +127,7 @@ export default function Landing() {
       <Modal open={!!creating} onClose={() => setCreating(null)} title={t('profile_new')}>
         {creating && <ProfileForm initialMode={creating} onDone={(p) => { setCreating(null); enter(p); }} />}
       </Modal>
+      <ConfirmDialog open={removeDemo} danger title="Remove the demo family?" body="This removes the demo profiles and all of their sample data from this device. Your own profiles are not affected. You can load the demo again any time with “Try the demo family”." confirmLabel="Remove demo family" onCancel={() => setRemoveDemo(false)} onConfirm={() => { removeDemoFamily(); setRemoveDemo(false); toast.success('Demo family removed'); }} />
       <ConfirmDialog open={!!toDelete} danger title={`${t('delete')} ${toDelete?.name}?`} body="The profile is removed from this device. Its saved records stay until you erase all data in Settings." confirmLabel={t('delete')} onCancel={() => setToDelete(null)} onConfirm={() => { deleteProfile(toDelete!.id); setToDelete(null); }} />
     </div>
   );

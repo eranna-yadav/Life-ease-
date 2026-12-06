@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { store } from '../store/store';
-import { loadDemoFamily } from '../store/seed';
+import { loadDemoFamily, removeDemoFamily } from '../store/seed';
+import { saveProfile, initialState, emptyCollections } from '../store/store';
 import { offlineEase } from '../lib/offlineEase';
 import { searchMemories, getNextTask, buildAiContext } from '../lib/easeContext';
 import { dishAllowed, DISHES, suggestWeek, dishById } from '../data/foods';
@@ -118,5 +119,19 @@ describe('Language detection', () => {
     expect(r.intent).toBe('belongings');
     expect(r.lang).toBe('kn');
     expect(r.text).toContain('ನೀವು ಉಳಿಸಿದ್ದು');
+  });
+});
+
+describe('demo family', () => {
+  it('is absent until loaded, and removal keeps the user\'s own profiles', () => {
+    expect(initialState().profiles).toHaveLength(0);
+    const mine = saveProfile({ name: 'Meera', mode: 'kids', avatar: '🐯', ageGroup: 'child', language: 'en' });
+    removeDemoFamily();
+    const s = store.get();
+    expect(s.profiles.map((p) => p.id)).toEqual([mine.id]);
+    const demo = new Set(['p_priya', 'p_aarav', 'p_ajji']);
+    const live = (Object.keys(emptyCollections()) as (keyof ReturnType<typeof emptyCollections>)[])
+      .flatMap((k) => (s[k] as { profileId: string; deleted?: boolean }[]).filter((x) => !x.deleted && demo.has(x.profileId)));
+    expect(live).toHaveLength(0);
   });
 });

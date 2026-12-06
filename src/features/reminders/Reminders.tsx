@@ -62,7 +62,7 @@ export function ReminderForm({ profileId, createdBy, existing, onDone, ownerUid 
         <>
           <Notice tone="safety">{t('elderly_medDisclaimer')}</Notice>
           <Field label={t('reminder_dose')} hint="Copy exactly from the prescription. LIFE-EASE never calculates or suggests doses."><Input value={dose} onChange={(e) => setDose(e.target.value)} /></Field>
-          <Field label={t('reminder_verifiedBy')}><Input value={verifiedBy} onChange={(e) => { setVerifiedBy(e.target.value); setErr(''); }} placeholder="e.g. Dr. Rao / Priya (caregiver)" /></Field>
+          <Field label={t('reminder_verifiedBy')}><Input value={verifiedBy} onChange={(e) => { setVerifiedBy(e.target.value); setErr(''); }} placeholder="e.g. your doctor / caregiver (caregiver)" /></Field>
         </>
       )}
       <Field label={`${t('notes')} (${t('optional')})`}><Input value={notes} onChange={(e) => setNotes(e.target.value)} /></Field>

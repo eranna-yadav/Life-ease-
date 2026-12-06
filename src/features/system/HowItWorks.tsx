@@ -68,7 +68,7 @@ export default function HowItWorks() {
             <li key={label}><Link to={profile || i < 2 ? to : '/'} className="flex items-center gap-3 rounded-2xl bg-cream-100 dark:bg-slate-700 p-3 hover:bg-mint-100 font-semibold"><span className="grid h-9 w-9 place-items-center rounded-full bg-teal-600 text-white font-extrabold shrink-0">{i + 1}</span>{label}</Link></li>
           ))}
         </ol>
-        <p className="text-sm mt-3">Tip: on the home screen choose <b>“Try the demo family”</b> to load Aarav (Kids Mode), Lakshmi Ajji (Elderly Mode) and Priya (caregiver) with sample routines, medicines (entered by a caregiver), belongings and consented sharing.</p>
+        <p className="text-sm mt-3">Tip: on the home screen choose <b>“Try the demo family”</b> to load sample Kids, Elderly and Caregiver profiles with sample routines, medicines (entered by a caregiver), belongings and consented sharing.</p>
       </section>
 
       <section className="rounded-3xl bg-white dark:bg-slate-800 p-6 border border-teal-100 dark:border-slate-700">
