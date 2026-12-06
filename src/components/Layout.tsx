@@ -144,9 +144,9 @@ export function Layout({ children }: { children: ReactNode }) {
           <BackButton />
           <HomeButton className="hidden min-[360px]:flex" />
           {profile && (
-            <button onClick={() => { setActiveProfile(null); nav('/'); }} className="flex items-center gap-2 rounded-full bg-white dark:bg-slate-800 border border-teal-100 dark:border-slate-700 pl-1 pr-1 min-[400px]:pr-3 py-1 min-h-[44px]" aria-label={t('nav_switchProfile')} title={t('nav_switchProfile')}>
+            <button onClick={() => { setActiveProfile(null); nav('/'); }} className="flex min-w-0 shrink items-center gap-2 rounded-full bg-white dark:bg-slate-800 border border-teal-100 dark:border-slate-700 pl-1 pr-1 min-[400px]:pr-3 py-1 min-h-[44px]" aria-label={t('nav_switchProfile')} title={t('nav_switchProfile')}>
               <span className="text-2xl" aria-hidden>{profile.avatar}</span>
-              <span className="hidden min-[400px]:block font-bold text-ink-900 dark:text-white max-w-[6rem] sm:max-w-[9rem] truncate">{profile.name}</span>
+              <span className="hidden min-[400px]:block min-w-0 font-bold text-ink-900 dark:text-white max-w-[6rem] sm:max-w-[9rem] truncate">{profile.name}</span>
             </button>
           )}
           <div className="flex-1" />
@@ -156,7 +156,7 @@ export function Layout({ children }: { children: ReactNode }) {
             {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{l.native}</option>)}
           </select>
           {settings.voiceNavigation && <VoiceNav />}
-          <SOSButton compact />
+          <SOSButton compact className="shrink-0" />
         </header>
         {!online && (
           <div role="status" className="flex items-center gap-2 bg-amber-100 text-amber-900 px-4 py-2 text-sm font-semibold dark:bg-amber-900/50 dark:text-amber-100">

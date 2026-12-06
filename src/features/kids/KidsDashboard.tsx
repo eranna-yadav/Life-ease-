@@ -66,7 +66,7 @@ export default function KidsDashboard() {
         </div>
       </section>
 
-      <div className="grid lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <Card className="lg:col-span-2">
           <div className="flex flex-wrap gap-2 mb-4" role="tablist">
             {sorted.map((r, i) => (
@@ -101,7 +101,7 @@ export default function KidsDashboard() {
         </div>
       </div>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         {[
           { to: '/homework', icon: GraduationCap, label: t('kids_homework'), sub: `${homework.length} ${t('remaining')}`, cls: 'bg-purple-100 text-purple-900 dark:bg-purple-900/40 dark:text-purple-100' },
           { to: '/games', icon: Gamepad2, label: t('kids_games'), sub: '3 games', cls: 'bg-pink-100 text-pink-900 dark:bg-pink-900/40 dark:text-pink-100' },
@@ -117,7 +117,7 @@ export default function KidsDashboard() {
         ))}
       </div>
 
-      <div className="grid md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {idea && (
           <Card>
             <h2 className="font-display text-xl font-extrabold mb-2">🥗 {t('kids_healthyIdea')}</h2>

@@ -47,7 +47,7 @@ export default function CalendarPage() {
   return (
     <div>
       <PageHeader icon="📅" title={t('cal_title')} actions={<Button onClick={() => setEditing('new')}><Plus size={18} /> {t('cal_new')}</Button>} />
-      <div className="grid lg:grid-cols-5 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
         <Card className="lg:col-span-3">
           <div className="flex items-center justify-between mb-4">
             <button onClick={() => setMonth((m) => new Date(m.getFullYear(), m.getMonth() - 1, 1))} aria-label="Previous month" className="p-2 rounded-full hover:bg-teal-50 dark:hover:bg-slate-700"><ChevronLeft /></button>

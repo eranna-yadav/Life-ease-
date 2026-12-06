@@ -33,7 +33,7 @@ function RoutineForm({ existing, onDone }: { existing?: Routine; onDone: () => v
   };
   return (
     <form onSubmit={submit} className="space-y-4">
-      <div className="grid sm:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <Field label={t('routine_name')}><Input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Morning routine" /></Field>
         <Field label={t('routine_period')}><Select label={t('routine_period')} value={period} onChange={(v) => setPeriod(v as RoutinePeriod)} options={PERIODS.map((p) => ({ value: p, label: `${PERIOD_ICON[p]} ${t(`period_${p}` as 'period_morning')}` }))} /></Field>
       </div>
@@ -79,7 +79,7 @@ export default function Routines() {
     <div>
       <PageHeader icon="📋" title={t('routine_title')} actions={<Button onClick={() => setEditing('new')}><Plus size={18} /> {t('routine_new')}</Button>} />
       {sorted.length === 0 ? <EmptyState emoji="🌅" text={t('nothingYet')} action={<Button onClick={() => setEditing('new')}>{t('routine_new')}</Button>} /> : (
-        <div className="grid lg:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           {sorted.map((r) => (
             <Card key={r.id}>
               <RoutineChecklist routine={r} />

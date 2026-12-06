@@ -50,7 +50,7 @@ export default function MoodPage() {
         ))}
       </div>
       {mood && sup && (
-        <div className="grid lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <Card>
             <div className="flex gap-3 items-start">
               <span className="grid h-12 w-12 place-items-center rounded-full bg-teal-600 text-white font-extrabold shrink-0" aria-hidden>E</span>

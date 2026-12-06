@@ -42,7 +42,7 @@ export default function HowItWorks() {
         <p className="mt-4 text-sm">Current mode: <b>{firebaseConfigured ? 'Firebase connected' : 'On-device demo mode (Firebase not configured)'}</b>. The response returns to the user as text, speech and notifications.</p>
       </section>
 
-      <section className="grid md:grid-cols-2 gap-6">
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="rounded-3xl bg-white dark:bg-slate-800 p-6 border border-teal-100 dark:border-slate-700">
           <h2 className="font-display text-2xl font-extrabold mb-3">Inputs → Outputs</h2>
           <table className="w-full text-sm">
@@ -63,7 +63,7 @@ export default function HowItWorks() {
 
       <section className="rounded-3xl bg-white dark:bg-slate-800 p-6 border border-teal-100 dark:border-slate-700">
         <h2 className="font-display text-2xl font-extrabold mb-3">Demonstration journey</h2>
-        <ol className="grid sm:grid-cols-2 gap-2">
+        <ol className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {journey.map(([label, to], i) => (
             <li key={label}><Link to={profile || i < 2 ? to : '/'} className="flex items-center gap-3 rounded-2xl bg-cream-100 dark:bg-slate-700 p-3 hover:bg-mint-100 font-semibold"><span className="grid h-9 w-9 place-items-center rounded-full bg-teal-600 text-white font-extrabold shrink-0">{i + 1}</span>{label}</Link></li>
           ))}
@@ -80,7 +80,7 @@ export default function HowItWorks() {
         </table>
       </section>
 
-      <section className="grid md:grid-cols-5 gap-3">
+      <section className="grid grid-cols-1 md:grid-cols-5 gap-3">
         {[['Empathise', 'Children forget steps & hide worries; elders juggle medicines, misplace things and feel lonely; caregivers worry from afar.'], ['Define', 'One simple, multilingual place for routines, memory, feelings and help — without surveillance.'], ['Ideate', '11 signature features: Mood button, Safe-at-Home, Where Did I Keep It?, SOS Circle, languages, guides, journey, smart home, offline, care circle, food planner.'], ['Prototype', 'Offline-first PWA + Firebase + OpenAI function with safety guards.'], ['Test', 'Keyboard & screen-reader checks, large-text and high-contrast passes, offline mode, voice in 3 languages.']].map(([h, b]) => (
           <div key={h} className="rounded-3xl bg-gradient-to-br from-mint-100 to-sky-100 text-ink-900 p-4"><p className="font-display font-extrabold text-lg">{h}</p><p className="text-sm mt-1">{b}</p></div>
         ))}

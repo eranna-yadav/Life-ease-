@@ -38,7 +38,7 @@ export default function Contacts() {
       <PageHeader icon="📞" title={t('contacts_title')} actions={<Button onClick={() => setEditing('new')}><Plus size={18} /> {t('contacts_add')}</Button>} />
       <Notice tone="info">Contacts are stored on this device and available offline. Calls always ask for confirmation first.</Notice>
       {contacts.length === 0 ? <EmptyState emoji="📇" text={t('sos_noContacts')} action={<Button onClick={() => setEditing('new')}>{t('contacts_add')}</Button>} /> : (
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-5">
           {contacts.map((c) => (
             <Card key={c.id} as="article" className="space-y-2">
               <CallButton contact={c} big />

@@ -49,7 +49,7 @@ export default function Landing() {
       </header>
 
       <main className="mx-auto max-w-6xl px-4 sm:px-6 pb-16">
-        <section className="grid lg:grid-cols-2 gap-8 items-center py-8">
+        <section className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center py-8">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full bg-mint-100 text-teal-800 px-3 py-1 text-sm font-bold dark:bg-teal-900/40 dark:text-teal-100"><Sparkles size={16} /> The Smart Independent Living Assistant</span>
             <h1 className="font-display text-4xl sm:text-5xl font-extrabold mt-4 leading-tight text-ink-900 dark:text-white">{t('landing_heroTitle')}</h1>
@@ -95,7 +95,7 @@ export default function Landing() {
 
         <section aria-labelledby="who">
           <h2 id="who" className="font-display text-2xl font-extrabold mb-4">{t('landing_choose')}</h2>
-          <div className="grid md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {MODES.map((m) => (
               <button key={m.mode} onClick={() => pickMode(m.mode)} className={cx('text-left rounded-4xl p-6 bg-gradient-to-br shadow-soft hover:-translate-y-1 transition focus-visible:ring-4 focus-visible:ring-teal-300 text-ink-900', m.cls)}>
                 <span className="block text-6xl mb-3 animate-floaty" aria-hidden>{m.emoji}</span>

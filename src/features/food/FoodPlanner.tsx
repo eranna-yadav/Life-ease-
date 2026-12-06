@@ -36,7 +36,7 @@ export default function FoodPlanner() {
       <div className="flex gap-2 my-5 overflow-x-auto pb-1" role="tablist">
         {dayNames.map((n, i) => <button key={i} role="tab" aria-selected={day === i} onClick={() => setDay(i)} className={cx('rounded-2xl px-4 py-2 font-bold min-w-[64px] min-h-[48px]', day === i ? 'bg-teal-600 text-white' : 'bg-white dark:bg-slate-800 border border-teal-100 dark:border-slate-700', i === new Date().getDay() && day !== i && 'ring-2 ring-teal-300')}>{n}</button>)}
       </div>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {SLOTS.map((slot) => {
           const d = dishById(plan[slot]);
           return (
@@ -58,7 +58,7 @@ export default function FoodPlanner() {
       </Card>
       <Modal open={!!pickFor} onClose={() => setPickFor(null)} title={pickFor ? `${t('food_choose')} – ${t(`food_${pickFor}` as 'food_lunch')}` : ''} wide>
         {pickFor && (
-          <div className="grid sm:grid-cols-2 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {DISHES.filter((d) => d.slots.includes(pickFor)).map((d) => {
               const ok = dishAllowed(d, pref);
               return (

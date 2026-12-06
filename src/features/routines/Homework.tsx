@@ -37,7 +37,7 @@ export default function Homework() {
     <div>
       <PageHeader icon="📚" title={t('nav_homework')} />
       <Card className="mb-6">
-        <form onSubmit={add} className="grid sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
+        <form onSubmit={add} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
           <div className="lg:col-span-2"><Field label={t('title')}><div className="flex gap-2"><Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Maths page 12" /><MicButton onFinal={setTitle} /></div></Field></div>
           <Field label="Subject"><Select label="Subject" value={subject} onChange={setSubject} options={Object.keys(SUBJECT_COLORS).map((s) => ({ value: s, label: s }))} /></Field>
           <Field label={t('reminder_kind')}><Select label={t('reminder_kind')} value={kind} onChange={(v) => setKind(v as 'homework')} options={[{ value: 'homework', label: t('kids_homework') }, { value: 'study', label: t('kids_studyTime') }]} /></Field>
@@ -46,7 +46,7 @@ export default function Homework() {
           <Button type="submit" className="lg:col-span-6"><Plus size={18} /> {t('add')}</Button>
         </form>
       </Card>
-      <div className="grid lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
           <h2 className="font-display text-xl font-extrabold mb-3">✏️ {t('kids_homework')}</h2>
           {homework.length === 0 ? <EmptyState emoji="🎉" text={t('nothingYet')} /> : (

@@ -36,7 +36,7 @@ export default function FamilyDashboard() {
     <div>
       <PageHeader icon="🤝" title={t('family_title')} subtitle={t('family_consentNote')} actions={<Button onClick={() => setAdding(true)}><UserPlus size={18} /> {t('profile_new')}</Button>} />
 
-      <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
         {others.map((p) => <MemberCard key={p.id} owner={p} viewer={me} onPerms={() => setPermFor(p)} onRemind={() => setRemindFor(p)} />)}
         {remoteShared.map((l) => <RemoteMemberCard key={l.id} link={l} />)}
         {others.length === 0 && remoteShared.length === 0 && (
@@ -148,7 +148,7 @@ export function PermissionEditor({ owner, member }: { owner: Profile; member: Pr
     <div className="space-y-3">
       <Notice tone="safety" icon={<ShieldCheck size={18} />}>{t('family_consentNote')}</Notice>
       <p className="font-bold">{owner.name} → {member.name}</p>
-      <div className="grid sm:grid-cols-2 gap-x-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6">
         {PERMS.map((p) => <Toggle key={p} label={t(`perm_${p}` as 'perm_mood')} checked={perms.includes(p)} onChange={(v) => setPerms((x) => (v ? [...x, p] : x.filter((y) => y !== p)))} />)}
       </div>
       <label className="flex items-start gap-3 rounded-2xl bg-cream-100 dark:bg-slate-800 p-3">

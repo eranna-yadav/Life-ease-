@@ -24,7 +24,7 @@ export default function SafetyCentre() {
       <section className="rounded-4xl bg-gradient-to-br from-red-50 to-orange-50 dark:from-red-950 dark:to-slate-900 border-2 border-red-200 dark:border-red-900 p-6 text-center">
         <h2 className="font-display text-2xl font-extrabold mb-4">{t('sos_title')}</h2>
         <SOSButton className="text-2xl px-10 py-6" />
-        <div className="grid sm:grid-cols-3 gap-3 mt-6">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6">
           <button onClick={() => openSOS('emergency')} className="rounded-3xl bg-red-600 text-white p-4 font-extrabold flex flex-col items-center gap-2 min-h-[110px]"><Siren size={32} />{t('sos_emergency')}</button>
           <button onClick={() => openSOS('unsafe')} className="rounded-3xl bg-orange-500 text-white p-4 font-extrabold flex flex-col items-center gap-2 min-h-[110px]"><ShieldAlert size={32} />{t('sos_unsafe')}</button>
           <button onClick={() => openSOS('talk')} className="rounded-3xl bg-teal-600 text-white p-4 font-extrabold flex flex-col items-center gap-2 min-h-[110px]"><MessageCircleHeart size={32} />{t('sos_talk')}</button>
@@ -34,7 +34,7 @@ export default function SafetyCentre() {
 
       <SafeAtHome />
 
-      <div className="grid lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
           <h2 className="font-display text-xl font-extrabold mb-3">📋 {t('safety_tips')}</h2>
           <ul className="space-y-2">
@@ -127,7 +127,7 @@ function OfflineLifeline() {
     <Card>
       <h2 className="font-display text-xl font-extrabold mb-2 flex items-center gap-2"><WifiOff className="text-teal-600" /> Offline Lifeline</h2>
       <p className="mb-3">These work without internet on this device:</p>
-      <ul className="grid sm:grid-cols-2 gap-2 mb-3">
+      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
         <li className="rounded-xl bg-mint-50 dark:bg-slate-700 p-3">✅ {contacts} trusted contacts & one-tap calling</li>
         <li className="rounded-xl bg-mint-50 dark:bg-slate-700 p-3">✅ {routines} routines, reminders & check-ins</li>
         <li className="rounded-xl bg-mint-50 dark:bg-slate-700 p-3">✅ {GUIDES.length} visual guides ({GUIDES.slice(0, 2).map((g) => p(g.title)).join(', ')}…)</li>

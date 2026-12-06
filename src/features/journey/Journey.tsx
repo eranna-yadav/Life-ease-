@@ -19,12 +19,12 @@ export default function Journey() {
   return (
     <div>
       <PageHeader icon="🌱" title={t('journey_title')} subtitle={message} />
-      <div className="grid sm:grid-cols-3 gap-4 mb-6">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
         {[{ v: prog.today, l: t('today'), e: '☀️' }, { v: weekTotal, l: t('journey_week'), e: '📆' }, { v: prog.streak, l: t('journey_streak'), e: '🔥' }].map((x) => (
           <Card key={x.l} className="flex items-center gap-4"><span className="text-4xl" aria-hidden>{x.e}</span><div><p className="font-display text-4xl font-extrabold">{x.v}</p><p className="font-bold text-ink-500 dark:text-slate-400">{x.l}</p></div></Card>
         ))}
       </div>
-      <div className="grid lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
           <h2 className="font-display text-xl font-extrabold mb-4">{t('journey_week')}</h2>
           <div className="flex items-end gap-3 h-48" role="img" aria-label={prog.week.map((w) => `${w.key}: ${w.count}`).join(', ')}>
@@ -54,7 +54,7 @@ export default function Journey() {
       <Card className="mt-6">
         <h2 className="font-display text-xl font-extrabold mb-3">✨ {t('completed')}</h2>
         {recent.length === 0 ? <p className="text-ink-500">{t('journey_encourage')}</p> : (
-          <ul className="grid sm:grid-cols-2 gap-2">{recent.map((l) => <li key={l.id} className="rounded-xl bg-mint-50 dark:bg-slate-700 px-3 py-2"><b>{l.title}</b> <span className="text-sm text-ink-500 dark:text-slate-400">· {l.date}</span></li>)}</ul>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">{recent.map((l) => <li key={l.id} className="rounded-xl bg-mint-50 dark:bg-slate-700 px-3 py-2"><b>{l.title}</b> <span className="text-sm text-ink-500 dark:text-slate-400">· {l.date}</span></li>)}</ul>
         )}
       </Card>
     </div>

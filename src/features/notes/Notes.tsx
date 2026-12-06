@@ -39,7 +39,7 @@ export default function Notes() {
     <div>
       <PageHeader icon="📝" title={t('notes_title')} actions={<Button onClick={() => setEditing('new')}><Plus size={18} /> {t('notes_new')}</Button>} />
       {notes.length === 0 ? <EmptyState emoji="🗒️" text={t('nothingYet')} action={<Button onClick={() => setEditing('new')}>{t('notes_new')}</Button>} /> : (
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {notes.map((n) => (
             <Card key={n.id} as="article" className="bg-cream-50 dark:bg-slate-800 flex flex-col gap-2">
               <p className="font-extrabold text-lg">{n.title}{n.shareWithFamily && ' 👪'}</p>

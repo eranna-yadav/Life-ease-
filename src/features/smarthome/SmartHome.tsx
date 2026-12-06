@@ -59,7 +59,7 @@ export default function SmartHome() {
       {rooms.map((room) => (
         <section key={room} className="mb-6">
           <h2 className="font-display text-xl font-extrabold mb-3">{room}</h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {devices.filter((d) => d.room === room).map((d) => {
               const Icon = d.type === 'door' && d.on ? DoorOpen : ICON[d.type];
               return (

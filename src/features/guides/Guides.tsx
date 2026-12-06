@@ -20,7 +20,7 @@ export default function Guides() {
   return (
     <div>
       <PageHeader icon="🧭" title={t('guides_title')} subtitle="Offline · step-by-step · with voice" />
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {list.map((g) => (
           <Link key={g.id} to={`/guides/${g.id}`} className="rounded-3xl bg-white dark:bg-slate-800 border-2 border-teal-100 dark:border-slate-700 p-5 shadow-soft hover:-translate-y-0.5 hover:border-teal-400 transition">
             <span className="text-5xl" aria-hidden>{g.icon}</span>
