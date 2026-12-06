@@ -1,0 +1,85 @@
+rules_version = '2';
+// LIFE-EASE Firestore Security Rules
+// Principles: owner-only by default · family members read ONLY what was explicitly
+// shared (sharedWith[] is derived from approved, consented family_links) · no secret
+// monitoring · caregivers may create reminders only with the 'manage_reminders' grant.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    function isOwner(d) { return signedIn() && d.ownerUid == me(); }
+    function sharedWithMe(d) { return signedIn() && d.keys().hasAny(['sharedWith']) && me() in d.sharedWith; }
+    function validTimestamps(d) { return d.createdAt is number && d.updatedAt is number && d.updatedAt >= d.createdAt; }
+    function validBase(d) {
+      return d.ownerUid is string && d.profileId is string && d.profileId.size() < 100
+        && d.sharedWith is list && d.sharedWith.size() <= 50 && validTimestamps(d);
+    }
+    // Owner writes their own records; ownerUid can never be changed.
+    function ownerWrite() {
+      return signedIn() && request.resource.data.ownerUid == me() && validBase(request.resource.data)
+        && (resource == null || resource.data.ownerUid == me());
+    }
+
+    // ---- Users & settings: private to the account holder ----
+    match /users/{uid} {
+      allow read, write: if signedIn() && me() == uid;
+    }
+    match /user_settings/{uid} {
+      allow read, write: if signedIn() && me() == uid;
+    }
+
+    // ---- Family groups: invite → request → owner approval ----
+    match /family_groups/{gid} {
+      allow read: if signedIn() && (me() in resource.data.memberUids || me() == resource.data.ownerUid
+        || (resource.data.keys().hasAny(['pendingUids']) && me() in resource.data.pendingUids));
+      // Joining by invite code happens server-side (requestFamilyJoin function), so codes cannot be enumerated.
+      allow create: if signedIn() && request.resource.data.ownerUid == me()
+        && request.resource.data.memberUids == [me()] && request.resource.data.inviteCode is string;
+      // Owner manages the group.
+      allow update: if signedIn() && resource.data.ownerUid == me() && request.resource.data.ownerUid == me();
+      allow delete: if signedIn() && resource.data.ownerUid == me();
+    }
+
+    // ---- Consent records (deterministic id: ownerUid_profileId_memberUid) ----
+    match /family_links/{id} {
+      allow read: if isOwner(resource.data) || sharedWithMe(resource.data);
+      allow create, update: if ownerWrite()
+        && request.resource.data.status in ['pending', 'approved', 'revoked']
+        && request.resource.data.permissions is list && request.resource.data.permissions.size() <= 10;
+      allow delete: if isOwner(resource.data);
+    }
+
+    function hasGrant(ownerUid, profileId, perm) {
+      let link = /databases/$(database)/documents/family_links/$(ownerUid + '_' + profileId + '_' + me());
+      return exists(link) && get(link).data.status == 'approved' && perm in get(link).data.permissions;
+    }
+
+    // ---- Reminders: owner, or a caregiver holding 'manage_reminders' ----
+    match /reminders/{id} {
+      allow read: if isOwner(resource.data) || sharedWithMe(resource.data);
+      allow create, update: if ownerWrite()
+        || (signedIn() && validBase(request.resource.data)
+            && hasGrant(request.resource.data.ownerUid, request.resource.data.profileId, 'manage_reminders')
+            && (resource == null || resource.data.ownerUid == request.resource.data.ownerUid));
+      allow delete: if isOwner(resource.data);
+    }
+
+    // ---- Shareable personal collections (read access only via consented sharedWith) ----
+    match /{col}/{id} {
+      allow read: if col in ['routines', 'tasks', 'appointments', 'activity_logs', 'food_preferences', 'mood_entries', 'notes', 'assistance_requests']
+        && (isOwner(resource.data) || sharedWithMe(resource.data));
+      allow create, update: if col in ['routines', 'tasks', 'appointments', 'activity_logs', 'food_preferences', 'mood_entries', 'notes', 'assistance_requests']
+        && ownerWrite();
+      allow delete: if col in ['routines', 'tasks', 'appointments', 'activity_logs', 'food_preferences', 'mood_entries', 'notes', 'assistance_requests']
+        && isOwner(resource.data);
+    }
+
+    // ---- Never shared: belongings, contacts (phone numbers), devices, home-alone sessions ----
+    match /{col}/{id} {
+      allow read, delete: if col in ['saved_memories', 'trusted_contacts', 'smart_devices', 'safe_home_sessions'] && isOwner(resource.data);
+      allow create, update: if col in ['saved_memories', 'trusted_contacts', 'smart_devices', 'safe_home_sessions']
+        && ownerWrite() && request.resource.data.sharedWith.size() == 0;
+    }
+  }
+}

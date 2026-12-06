@@ -1,0 +1,10 @@
+{
+  "name": "LIFE-EASE – Smart Independent Living Assistant",
+  "short_name": "LIFE-EASE",
+  "description": "Your Daily Life, Made Easier.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fdf8ec",
+  "theme_color": "#07c4b0",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

@@ -1,0 +1,79 @@
+# LIFE-EASE – The Smart Independent Living Assistant
+
+**Your Daily Life, Made Easier.**
+
+LIFE-EASE helps young children and elderly people manage everyday activities more safely, comfortably and independently — with routines, reminders, a multilingual AI helper (EASE), one-tap help and consent-based family support. It **supports** parents, caregivers, emergency services and healthcare professionals; it never replaces them.
+
+- **Frontend:** React 19 · TypeScript · Tailwind CSS · Vite · PWA (offline service worker)
+- **Backend:** Firebase Authentication · Cloud Firestore (+ Security Rules) · Storage · Cloud Messaging · Cloud Functions
+- **AI:** OpenAI API, called only from a Cloud Function (the key never reaches the browser), plus an on-device *Offline EASE* engine
+- **Languages:** English · ಕನ್ನಡ (Kannada) · हिन्दी (Hindi) — UI, guides, AI replies and speech (extensible)
+
+---
+
+## Quick start (on-device demo, no keys needed)
+
+```bash
+npm install
+npm run dev          # http://localhost:5173
+```
+
+Click **“Try the demo family”** to load Aarav (Kids Mode), Lakshmi Ajji (Elderly Mode) and Priya (caregiver) with sample data.
+Without Firebase, everything runs and is saved on the device; the app clearly labels what needs a cloud connection (cloud AI, caregiver push alerts, cross-device family sync).
+
+```bash
+npm test             # unit tests (EASE safety, belongings search, food rules, i18n coverage…)
+npm run build        # type-check + production build (service worker active in production)
+npm --prefix functions test   # server-side AI safety tests
+```
+
+## Connect Firebase + OpenAI (full cloud mode)
+
+1. Create a Firebase project; enable **Authentication** (Email/Password and Google), **Firestore**, **Storage**, **Cloud Messaging**. Functions need the Blaze plan.
+2. `cp .env.example .env` and fill in the web app config. Under *Cloud Messaging → Web configuration* generate a key pair and set `VITE_FIREBASE_VAPID_KEY`.
+3. `cp .firebaserc.example .firebaserc` and set your project id.
+4. Store the OpenAI key as a **server secret** (never in `.env`):
+   ```bash
+   npm --prefix functions install
+   firebase functions:secrets:set OPENAI_API_KEY
+   # optional: choose the model (default gpt-4o-mini)
+   echo "OPENAI_MODEL=gpt-4o-mini" > functions/.env
+   ```
+5. Deploy: `npm run build && firebase deploy` (hosting, rules, indexes, functions).
+6. In the app open **Settings → Cloud & sync**, sign in, and allow notifications. The checklist there shows which integrations are live.
+
+Local emulators: `firebase emulators:start` and set `VITE_USE_FIREBASE_EMULATORS=true`.
+
+## Main sections
+
+| Section | Highlights |
+|---|---|
+| **Kids Mode – My Little Helper** | Morning / school / bedtime routines with visual steps & voice, stars & badges, water tracker, homework planner & study timetable, mini-games, mood button, healthy food idea, trusted adults, Safe-at-Home |
+| **Elderly Mode – My Comfort Assistant** | Large high-contrast-ready UI, big clock, voice navigation, medicines (entered/verified by user, caregiver or doctor), meals, upcoming items, one-tap family calling, memory assistant, daily activities |
+| **Family & Caregiver Mode** | Family profiles, consent-based permissions per person, daily summaries, reminder creation (with `manage_reminders` grant), assistance requests, invite-code connection across devices |
+| **EASE AI Assistant** | Text + voice chat in 3 languages; answers from the user’s own routine, belongings, meals and reminders; strict safety rules |
+| **Safety Centre** | SOS Circle, Safe-at-Home check-ins, safety guidance, trusted contacts, Offline Lifeline status |
+
+## The 11 signature features
+
+1. **Mood & Feelings Button** – 8 feelings, text/voice explanation, supportive non-diagnostic replies, calming ideas, breathing exercise, trusted-adult prompt, optional family sharing.
+2. **Safe-at-Home Mode** – home-alone session with a check-in timer; missed check-ins can alert approved caregivers (scheduled Cloud Function). Explicitly *not* danger detection.
+3. **Where Did I Keep It?** – searchable belongings memory with text & voice notes, edit/delete, multilingual synonyms; EASE answers only from saved entries.
+4. **LIFE-EASE SOS Circle** – three choices (emergency/medical, unsafe, talk), confirmation before every call, emergency card, honest caregiver-alert status (reports the real FCM delivery count or says it’s unavailable).
+5. **Talk in Your Own Language** – English, Kannada, Hindi for UI, guides, EASE and speech (`en-IN`, `kn-IN`, `hi-IN`); add a language by adding a dictionary in `src/i18n`.
+6. **Show Me How** – 7 illustrated step-by-step guides with numbered steps, progress, next/previous, keyboard arrows and voice.
+7. **Independence Journey** – daily/weekly progress, streak (no penalties), badges, encouraging messages, never compares people.
+8. **Smart Home Companion** – device cards, status, brightness/speed, voice commands — **clearly labelled simulated**; real devices need a Google Home / Matter integration.
+9. **Offline Lifeline** – service worker + on-device storage keep contacts, routines, guides, notes and Offline EASE working offline; Firestore persistence syncs when back online.
+10. **Family Care Circle** – consent records (`family_links`), guardian consent for children, revocable sharing, remote invite → approve flow.
+11. **Smart Indian Food Planner** – breakfast/lunch/snack/dinner week plan with 23 regional dishes, veg/egg preferences, allergens, dislikes, water goal, balance tips — general guidance, not medical diets.
+
+## Safety & privacy design
+
+- No secret monitoring: every share is an explicit, revocable `family_links` grant; Firestore rules only let members read documents whose `sharedWith` was derived from those grants.
+- Children: guardian-confirmed sharing; children’s mood notes never leave the device; EASE refuses secrecy and points to trusted adults / Childline 1098.
+- EASE never diagnoses or prescribes; medicine questions about taking/skipping/changing doses are refused; output is filtered for false “I contacted someone” claims; emergencies are intercepted **before** the model (client and server).
+- Minimal AI context (no phone numbers or addresses); conversations aren’t stored in the cloud.
+- Calls use `tel:` after confirmation and the app states it cannot verify the call connected.
+
+See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) and [`docs/DESIGN_PROCESS.md`](docs/DESIGN_PROCESS.md).

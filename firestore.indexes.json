@@ -1,0 +1,30 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "safe_home_sessions",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "notifyCaregivers", "order": "ASCENDING" },
+        { "fieldPath": "nextCheckInAt", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "family_links",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "ownerUid", "order": "ASCENDING" },
+        { "fieldPath": "ownerProfileId", "order": "ASCENDING" },
+        { "fieldPath": "status", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "trusted_contacts",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "ownerUid", "order": "ASCENDING" },
+        { "fieldPath": "profileId", "order": "ASCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}
