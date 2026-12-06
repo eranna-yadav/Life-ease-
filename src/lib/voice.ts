@@ -1,4 +1,10 @@
-/* Web Speech API wrappers: speech input (where supported) and text-to-speech. */
+/* Speech input and text-to-speech.
+ * In the Android app (Capacitor) speech input uses the phone's native recogniser via
+ * @capacitor-community/speech-recognition; in browsers it uses the Web Speech API. */
+import { Capacitor } from '@capacitor/core';
+import { SpeechRecognition as NativeSR } from '@capacitor-community/speech-recognition';
+
+const isNative = () => typeof window !== 'undefined' && Capacitor.isNativePlatform();
 type SR = {
   lang: string; interimResults: boolean; continuous: boolean; maxAlternatives: number;
   onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> & { length: number } }) => void) | null;
@@ -11,10 +17,51 @@ const getSR = (): (new () => SR) | null => {
   return w.SpeechRecognition || w.webkitSpeechRecognition || null;
 };
 
-export const speechInputSupported = () => typeof window !== 'undefined' && !!getSR();
+/** Native: the plugin is bundled, real availability is checked when listening starts. */
+export const speechInputSupported = () => typeof window !== 'undefined' && (isNative() || !!getSR());
 export const ttsSupported = () => typeof window !== 'undefined' && 'speechSynthesis' in window;
 
+function listenNative(lang: string, onText: (t: string, final: boolean) => void, onEnd: (err?: string) => void) {
+  let last = '';
+  let ended = false;
+  const handles: { remove: () => Promise<void> }[] = [];
+  const finish = (err?: string) => {
+    if (ended) return;
+    ended = true;
+    handles.forEach((h) => h.remove().catch(() => {}));
+    if (last && !err) onText(last, true);
+    onEnd(err);
+  };
+  (async () => {
+    const { available } = await NativeSR.available();
+    if (!available) return finish('unsupported');
+    let perm = await NativeSR.checkPermissions();
+    if (perm.speechRecognition !== 'granted') perm = await NativeSR.requestPermissions();
+    if (perm.speechRecognition !== 'granted') return finish('not-allowed');
+    if (ended) return;
+    handles.push(await NativeSR.addListener('partialResults', (d) => {
+      const txt = d.matches?.[0]?.trim();
+      if (txt) { last = txt; onText(txt, false); }
+    }));
+    handles.push(await NativeSR.addListener('listeningState', (d) => {
+      if (d.status === 'stopped') finish();
+    }));
+    if (ended) return;
+    const res = await NativeSR.start({ language: lang, partialResults: true, popup: false, maxResults: 1 });
+    const txt = res?.matches?.[0]?.trim();
+    if (txt) last = txt;
+  })().catch((e: unknown) => {
+    const msg = String((e as Error)?.message || e);
+    finish(/no match|no speech|didn't understand/i.test(msg) ? 'no-speech' : /permission/i.test(msg) ? 'not-allowed' : msg);
+  });
+  return () => {
+    NativeSR.stop().catch(() => {});
+    finish();
+  };
+}
+
 export function listen(lang: string, onText: (t: string, final: boolean) => void, onEnd: (err?: string) => void) {
+  if (isNative()) return listenNative(lang, onText, onEnd);
   const Ctor = getSR();
   if (!Ctor) {
     onEnd('unsupported');

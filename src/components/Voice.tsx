@@ -45,7 +45,8 @@ export function MicButton({ onText, onFinal, className, big }: { onText?: (t: st
       if (final) onFinal(txt);
     }, (err) => {
       setActive(false);
-      if (err && err !== 'no-speech' && err !== 'aborted') toast.error(err === 'not-allowed' ? 'Microphone permission was denied.' : `Voice input error: ${err}`);
+      if (err === 'unsupported') toast.info(t('voice_unsupported'));
+      else if (err && err !== 'no-speech' && err !== 'aborted') toast.error(err === 'not-allowed' ? 'Microphone permission was denied.' : `Voice input error: ${err}`);
     });
   };
   return (

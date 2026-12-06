@@ -88,7 +88,11 @@ function VoiceNav() {
           if (!final) return;
           const r = routeForSpeech(txt);
           if (r) nav(r); else toast.info(`“${txt}”`);
-        }, () => setOn(false));
+        }, (err) => {
+          setOn(false);
+          if (err === 'unsupported') toast.info(t('voice_unsupported'));
+          else if (err === 'not-allowed') toast.error('Microphone permission was denied.');
+        });
       }}
       className={cx('grid h-11 w-11 place-items-center rounded-full border-2 focus-visible:ring-4 focus-visible:ring-teal-300', on ? 'bg-red-500 text-white border-red-500' : 'bg-white text-teal-700 border-teal-200 dark:bg-slate-800 dark:text-teal-200 dark:border-slate-600')}
     >

@@ -102,7 +102,7 @@ function CloudSection() {
     { ok: st === 'synced', label: `Firestore sync (${st})` },
     { ok: !!vapidKey && notificationsSupported() && Notification.permission === 'granted', label: 'Push notifications (FCM VAPID key + permission)' },
     { ok: !!user && s.aiCloudEnabled, label: 'Cloud AI via easeChat Cloud Function (OpenAI key stored as a server secret)' },
-    { ok: speechInputSupported(), label: 'Speech input supported by this browser' },
+    { ok: speechInputSupported(), label: 'Speech input available (browser or native app)' },
   ];
 
   return (

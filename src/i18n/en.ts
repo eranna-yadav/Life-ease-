@@ -113,7 +113,7 @@ const en = {
   offline_banner: 'You are offline. Saved contacts, routines, guides and notes still work. Cloud AI and remote alerts need internet.',
   sync_local: 'Saved on this device', sync_cloud: 'Synced with Firebase', sync_pending: 'Will sync when online',
   // quick help
-  quickHelp: 'Quick Help', voice_listening: 'Listening…', voice_unsupported: 'Voice input is not supported in this browser.',
+  quickHelp: 'Quick Help', voice_listening: 'Listening…', voice_unsupported: 'Voice input is not available on this device or browser.',
   voice_navHint: 'Say a page name, like “reminders”, “mood” or “help”.',
   // encouragement
   enc_1: 'Great job! Keep going!', enc_2: 'You are doing wonderfully.', enc_3: 'One more step done!',

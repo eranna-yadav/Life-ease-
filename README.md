@@ -44,7 +44,7 @@ For Play Store release, create a signing key and run `./gradlew bundleRelease`.
 Notes for the Android build:
 - Everything is bundled on the device, so the app works offline without a service worker.
 - Calls open the phone dialler (`tel:`) after confirmation.
-- Android WebView usually does **not** provide browser speech recognition, so voice *input* shows a "not supported" message; typing, text-to-speech, voice notes (microphone) and everything else work. A native speech plugin (e.g. `@capacitor-community/speech-recognition`) can be added later.
+- Voice input in the APK uses the phone's own speech recogniser through `@capacitor-community/speech-recognition` (asks for microphone permission on first use). It needs a speech service on the phone (e.g. Google app / Speech Services); Kannada and Hindi work if that service has those languages. Browsers keep using the Web Speech API.
 - Firebase/OpenAI features need the same `.env` setup as the web build (rebuild the APK after adding it).
 
 ## Connect Firebase + OpenAI (full cloud mode)
