@@ -27,6 +27,26 @@ npm run build        # type-check + production build (service worker active in p
 npm --prefix functions test   # server-side AI safety tests
 ```
 
+## Android app (APK)
+
+The web app is wrapped with [Capacitor](https://capacitorjs.com) in `android/`.
+
+Requirements: Node 24+ (Capacitor CLI), JDK 21, Android SDK (platform 37, build-tools 36).
+
+```bash
+npm run android:apk      # builds the web app, syncs it into android/, runs ./gradlew assembleDebug
+# → android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+Install on a phone: enable *Install unknown apps*, copy the APK and open it (or `adb install app-debug.apk`).
+For Play Store release, create a signing key and run `./gradlew bundleRelease`.
+
+Notes for the Android build:
+- Everything is bundled on the device, so the app works offline without a service worker.
+- Calls open the phone dialler (`tel:`) after confirmation.
+- Android WebView usually does **not** provide browser speech recognition, so voice *input* shows a "not supported" message; typing, text-to-speech, voice notes (microphone) and everything else work. A native speech plugin (e.g. `@capacitor-community/speech-recognition`) can be added later.
+- Firebase/OpenAI features need the same `.env` setup as the web build (rebuild the APK after adding it).
+
 ## Connect Firebase + OpenAI (full cloud mode)
 
 1. Create a Firebase project; enable **Authentication** (Email/Password and Google), **Firestore**, **Storage**, **Cloud Messaging**. Functions need the Blaze plan.
